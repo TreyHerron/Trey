@@ -1,10 +1,11 @@
-# Team Fuel · Trey Herron — website
+# Team Fuel · Trey Herron: website
 
-Static site for nutritionclublife.com (Team Fuel, mentors Trey & Mamie Herron).
+Static site for Team Fuel (mentors Trey & Mamie Herron).
 
-- `index.html` — home
-- `about.html` — about Trey
-- `offer.html` — the offer
-- `img/` — photos
+- `index.html`: home
+- `about.html`: about Trey
+- `offer.html`: The System
+- `clients.html`: Clients
+- `img/`: photos
 
-No build step: deploy the folder as-is (e.g. Cloudflare Pages / Workers static assets, build command empty, output directory `/`).
+No build step. On Cloudflare (Workers, connected to this repository): leave the build command empty, deploy command `npx wrangler deploy`. Settings are in `wrangler.jsonc`.

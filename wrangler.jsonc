@@ -1,0 +1,6 @@
+{
+  // Team Fuel website: plain files, no build step
+  "name": "team-fuel",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}
