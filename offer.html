@@ -56,15 +56,15 @@
 /* ───────────────────────── Tokens ───────────────────────── */
 :root{
   --background:#0e0e52;
-  --foreground:#ffffff;
-  --surface:#16165f;
-  --surface-2:#1d1590;
-  --muted:#aab0dd;
-  --line:rgba(255,255,255,0.12);
-  --line-strong:rgba(255,255,255,0.26);
+  --foreground:#eef0f8;
+  --surface:rgba(238,240,248,.07);
+  --surface-2:#192bc2;
+  --muted:rgba(238,240,248,.74);
+  --line:rgba(238,240,248,0.12);
+  --line-strong:rgba(238,240,248,0.26);
   --accent:#5b6bff;
   --accent-2:#192bc2;
-  --on-accent:#ffffff;
+  --on-accent:#eef0f8;
 
   --gutter:2.5rem;
   --section:9rem;
@@ -82,15 +82,15 @@
 
 /* Light theme (default) — Team Fuel blue and white */
 :root[data-theme="light"]{
-  --background:#ffffff;
+  --background:#eef0f8;
   --foreground:#0e0e52;
-  --surface:#eaebed;
-  --surface-2:#dfe2ec;
-  --muted:#55597e;
+  --surface:rgba(14,14,82,.06);
+  --surface-2:#eef0f8;
+  --muted:rgba(14,14,82,.74);
   --line:rgba(14,14,82,0.12);
   --line-strong:rgba(14,14,82,0.26);
   --accent:#192bc2;
-  --accent-2:#150578;
+  --accent-2:#192bc2;
 }
 html[data-theme="light"]{color-scheme:light}
 
@@ -636,7 +636,7 @@ main{position:relative;width:100%;overflow-x:hidden}
 .squish-cursor{
   position:fixed;left:0;top:0;z-index:2147483000;
   width:25px;height:25px;margin:-12.5px 0 0 -12.5px;
-  border-radius:50%;background:#FFFFFF;mix-blend-mode:difference;
+  border-radius:50%;background:#eef0f8;mix-blend-mode:difference;
   pointer-events:none;opacity:0;transition:opacity 220ms ease-out;
   will-change:transform;transform-origin:50% 50%;
 }
@@ -659,7 +659,7 @@ main{position:relative;width:100%;overflow-x:hidden}
 #story .p-idx{min-width:7.5rem}
 .thread{margin-top:4rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem}
 .thread span{border:1px solid var(--line-strong);border-radius:9999px;padding:0.6rem 1.2rem;font-size:max(15px,0.875rem);text-transform:uppercase;letter-spacing:0.14em}
-.thread span.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.thread span.on{background:var(--accent);border-color:var(--accent);color:#eef0f8}
 .thread i{font-style:normal;color:var(--accent)}
 .stats--words .stat-fig{font-size:4.5rem}
 @media (min-width:1024px){ .stats--words .stat-fig{font-size:4.25rem} }
@@ -686,24 +686,24 @@ main{position:relative;width:100%;overflow-x:hidden}
   transition:color 450ms var(--ease-expo)}
 .btn::before{content:"";position:absolute;z-index:-1;top:-1px;bottom:-1px;left:-1px;width:var(--cb);border-radius:9999px;
   background:var(--accent);transition:width 650ms var(--ease-expo)}
-.btn-ico{position:absolute;top:-1px;left:-1px;width:var(--cb);height:var(--cb);display:grid;place-items:center;color:#fff;
+.btn-ico{position:absolute;top:-1px;left:-1px;width:var(--cb);height:var(--cb);display:grid;place-items:center;color:#eef0f8;
   transition:transform 650ms var(--ease-expo)}
 .btn-ico svg{width:1em;height:1em;font-size:16px}
 .btn-label{position:relative}
-.btn:hover,.btn:focus-visible{color:#fff}
+.btn:hover,.btn:focus-visible{color:#eef0f8}
 .btn:hover::before,.btn:focus-visible::before{width:calc(100% + 2px)}
 .btn:hover .btn-ico,.btn:focus-visible .btn-ico{transform:translateX(4px)}
 .btn--ghost .btn-ico svg{transform:scaleX(-1)}
 .btn--xl{--cb:72px;font-size:max(17px,1.125rem)}
 @media (max-width:639px){.btn--xl{--cb:60px}}
 .btn--mt{margin-top:2.5rem}
-.venture--cta .cta-tile{aspect-ratio:16/11;width:100%;border-radius:0.125rem;background:var(--accent);color:#fff;
+.venture--cta .cta-tile{aspect-ratio:16/11;width:100%;border-radius:0.125rem;background:var(--accent);color:#eef0f8;
   display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:2rem}
-.cta-tile .label{color:rgba(255,255,255,0.78)}
+.cta-tile .label{color:rgba(238,240,248,0.78)}
 .cta-tile-h{font-family:var(--font-display);text-transform:uppercase;font-size:3.25rem;line-height:0.95;max-width:12ch;
   font-weight:var(--display-weight);letter-spacing:var(--display-track)}
-.cta-tile .btn{background:#fff;color:var(--accent-2);border-color:#fff}
-.cta-tile .btn:hover{color:#fff}
+.cta-tile .btn{background:#eef0f8;color:var(--accent-2);border-color:#eef0f8}
+.cta-tile .btn:hover{color:#eef0f8}
 :root:not([data-theme="light"]) .cta-tile .btn:not(:hover){color:#0e0e52}
 .mentor-figs{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-content:start}
 .mentor{margin:0}
@@ -756,7 +756,7 @@ main{position:relative;width:100%;overflow-x:hidden}
 @media (max-width:639px){ .hero-portrait{height:60vh;width:86vw} }
 /* ── Hero: rounded photo card, diagonal-wipe carousel ── */
 .hero--photo{min-height:auto;overflow:visible;padding:0.75rem}
-.hero-card{position:relative;isolation:isolate;overflow:hidden;height:calc(100svh - 1.5rem);min-height:34rem;border-radius:2rem;background:#0e0e52;color:#fff}
+.hero-card{position:relative;isolation:isolate;overflow:hidden;height:calc(100svh - 1.5rem);min-height:34rem;border-radius:2rem;background:#0e0e52;color:#eef0f8}
 @media (max-width:639px){.hero-card{border-radius:1.25rem;height:calc(100svh - 1.5rem)}}
 .hero-slides{position:absolute;inset:0;z-index:0}
 .hero-slide{position:absolute;inset:0;margin:0;overflow:hidden;z-index:0;visibility:hidden}
@@ -772,9 +772,9 @@ main{position:relative;width:100%;overflow-x:hidden}
 @keyframes hero-zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
 .hero-shade{position:absolute;inset:0;z-index:3;pointer-events:none;
   background:linear-gradient(180deg,rgba(14,14,82,.45) 0%,rgba(14,14,82,0) 30%,rgba(14,14,82,0) 55%,rgba(14,14,82,.55) 100%)}
-.hero--photo .hero-roles{position:absolute;z-index:4;left:var(--gutter);top:6.5rem;color:#fff;font-size:2rem;line-height:0.95}
+.hero--photo .hero-roles{position:absolute;z-index:4;left:var(--gutter);top:6.5rem;color:#eef0f8;font-size:2rem;line-height:0.95}
 @media (min-width:640px){.hero--photo .hero-roles{font-size:3.25rem;top:7.5rem}}
-.hero--photo .hero-name{position:absolute;z-index:4;left:0;right:0;bottom:0;transform:none;color:#fff;
+.hero--photo .hero-name{position:absolute;z-index:4;left:0;right:0;bottom:0;transform:none;color:#eef0f8;
   flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:0.22em;line-height:0.82;
   padding:0 var(--gutter) 1.75rem;font-size:7.4vw}
 .hero-name .ch{white-space:pre}
@@ -782,10 +782,10 @@ main{position:relative;width:100%;overflow-x:hidden}
 /* nav sits on the photo while the hero is under it */
 :root.on-hero .site-header:not(:has(.burger.is-open)) .nav-link,
 :root.on-hero .site-header:not(:has(.burger.is-open)) .logo,
-:root.on-hero .site-header:not(:has(.burger.is-open)) .logo-name{color:#fff}
-:root.on-hero .site-header:not(:has(.burger.is-open)) .mono{border-color:rgba(255,255,255,.6)}
-:root.on-hero .site-header:not(:has(.burger.is-open)) .burger span{background:#fff}
-:root.on-hero .site-header:not(:has(.burger.is-open)) .theme-dot-core{background:#fff;border-color:#fff}
+:root.on-hero .site-header:not(:has(.burger.is-open)) .logo-name{color:#eef0f8}
+:root.on-hero .site-header:not(:has(.burger.is-open)) .mono{border-color:rgba(238,240,248,.6)}
+:root.on-hero .site-header:not(:has(.burger.is-open)) .burger span{background:#eef0f8}
+:root.on-hero .site-header:not(:has(.burger.is-open)) .theme-dot-core{background:#eef0f8;border-color:#eef0f8}
 /* Helvetica Neue text: -0.05em tracking everywhere; Anton keeps its own */
 body,body *{letter-spacing:-0.05em !important}
 :is(.pre-brand,.owner-name,.pre-count,.mq-item,.sig,.cta-tile-h,.menu-link,.sec-h,.hero-roles,.stat-fig,.liquid-label,.hero-name),:is(.pre-brand,.owner-name,.pre-count,.mq-item,.sig,.cta-tile-h,.menu-link,.sec-h,.hero-roles,.stat-fig,.liquid-label,.hero-name) *{letter-spacing:var(--display-track) !important}
@@ -848,7 +848,7 @@ main figure.liquid,main .mentor-fig{overflow:hidden}
   .theme-dot-core,:root[data-theme="light"] .theme-dot-core{width:0.8rem;height:0.8rem}
 }
 /* Footer: editorial grid + giant "TEAM FUEL" — hover a letter to swap it for a photo that magnetically follows the cursor */
-.fx{padding-top:clamp(4rem,10vh,7rem);color:var(--foreground);overflow:hidden}
+.fx{padding-top:clamp(4rem,10vh,7rem);color:var(--foreground);overflow:visible}
 .fx a,.fx-cta{color:inherit;text-decoration:none;transition:opacity 200ms ease}
 .fx a:hover,.fx-cta:hover{opacity:.6}
 .fx-grid{display:grid;grid-template-columns:1fr;gap:2rem 1.5rem}
@@ -909,17 +909,41 @@ legend{margin-bottom:0.75rem}
 .opt span{display:block;border:1px solid var(--line-strong);border-radius:9999px;padding:0.65rem 1.1rem;font-size:max(15px,0.9375rem);line-height:1.2;
   transition:background-color 200ms,border-color 200ms,color 200ms}
 .opt:hover span{border-color:var(--accent)}
-.opt:has(input:checked) span{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt:has(input:checked) span{background:var(--accent);border-color:var(--accent);color:#eef0f8}
 .opt:has(input:focus-visible) span{outline:1px solid var(--accent);outline-offset:3px}
 .fld{display:flex;flex-direction:column;gap:0.5rem}
 .fld input,.fld textarea{font:inherit;color:var(--foreground);background:transparent;border:0;border-bottom:1px solid var(--line-strong);padding:0.6rem 0;outline:none;resize:vertical}
 .fld input:focus,.fld textarea:focus{border-bottom-color:var(--accent)}
-.err{color:#d93025;font-size:max(15px,0.875rem)}
+.err{color:#5b6bff;font-size:max(15px,0.875rem)}
 .apply-actions{display:flex;gap:0.75rem}
 .fine--sm{margin-top:0}
 .apply-ok{display:flex;flex-direction:column;align-items:flex-start;gap:2rem;margin-top:1.5rem}
 @media (max-width:640px){ .apply-panel{padding:1.5rem} .apply-h{font-size:2.25rem} }
 
+/* Get Started pop-up: Trey's GoHighLevel form on the same glass as the navigation, over a frosted page */
+.apply{padding:1rem;opacity:1;visibility:hidden;transition:visibility 0s linear 450ms}
+.apply.is-open{opacity:1;visibility:visible;transition:none}
+.apply-back{background:rgba(14,14,82,.7);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);opacity:0;transition:opacity 450ms ease-out}
+.apply.is-open .apply-back{opacity:1}
+.apply-box{position:relative;width:min(676px,100%);box-sizing:border-box;padding:12px;border-radius:30px;color:#eef0f8;background:rgba(238,240,248,.035);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transform:translate3d(0,24px,0);transition:opacity 350ms ease-out,transform 600ms var(--ease-expo)}
+.apply.is-open .apply-box{opacity:1;transform:none}
+/* the outline: same line and same cursor light as the navigation */
+.apply-box::before{content:"";position:absolute;inset:0;z-index:1;padding:1.5px;border-radius:30px;pointer-events:none;
+  background:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#eef0f8 0%,#5b6bff 28%,#5b6bff 58%,transparent 100%),rgba(238,240,248,.17);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.apply .apply-panel{width:100%;max-height:calc(100svh - 2rem - 24px);min-height:16rem;padding:0;background:none;border-radius:20px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;transform:none}
+.apply-panel::-webkit-scrollbar{display:none}
+.apply-frame{display:block;width:100%;height:1075px;border:0;background:none;color-scheme:light;opacity:0;transition:opacity 400ms ease-out}
+.apply.is-ready .apply-frame{opacity:1}
+.apply-wait{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1.5rem;padding:2rem;text-align:center;font-weight:700;pointer-events:none}
+.apply.is-ready .apply-wait{display:none}
+.apply-wait a{pointer-events:auto}
+.apply-x{position:absolute;z-index:2;top:34px;right:34px;width:44px;height:44px;border:1px solid rgba(238,240,248,.26);background:rgba(14,14,82,.6);color:#eef0f8}
+/* everything behind the glass holds still while the form is open, so the blur stays smooth */
+html:has(.apply.is-open) :is(main,main *){animation-play-state:paused !important}
+@media (max-width:640px){.apply{padding:.5rem}.apply-box{padding:6px}.apply .apply-panel{padding:0;max-height:calc(100svh - 1rem - 12px)}.apply-x{top:20px;right:20px}}
+@media (prefers-reduced-motion:reduce){.apply-box{transform:none;transition:opacity 200ms}}
 /* ───────────────────────── Reduced motion ───────────────────────── */
 @media (prefers-reduced-motion: reduce){
   .preloader{display:none}
@@ -949,20 +973,20 @@ html:not(.has-theme-toggle) .theme-dot{display:none}
 /* Page transitions. Fallback where the browser can't hold both pages at once: a dark panel wipes in on the
    same slant, then the next page wipes in over it */
 html::before,html::after{content:"";position:fixed;inset:0;pointer-events:none;visibility:hidden;clip-path:polygon(0% -50%,100% -50%,100% 0%,0% -45%)}
-html::before{background:#05052a;z-index:2147483001}
-html::after{background:#05052a;z-index:2147483002}
+html::before{background:#0e0e52;z-index:2147483001}
+html::after{background:#0e0e52;z-index:2147483002}
 html.pt-out::before{visibility:visible;clip-path:polygon(0% -50%,100% -50%,100% 100%,0% 100%);transition:clip-path 700ms cubic-bezier(.65,.05,.2,1)}
 html.pt-out,html.pt-out *{cursor:progress}
 .end-card{position:relative;isolation:isolate;overflow:hidden;border-radius:30px;margin-inline:calc(var(--gutter) * -1 + 0.75rem);
-  min-height:calc(100vh - 1.5rem);display:grid;place-items:center;background:#0e0e52;color:#fff;text-align:center}
+  min-height:calc(100vh - 1.5rem);display:grid;place-items:center;background:#0e0e52;color:#eef0f8;text-align:center}
 main .end-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 35%;z-index:-2;border-radius:0 !important}
 .end-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,14,82,.55),rgba(14,14,82,.35) 45%,rgba(14,14,82,.7))}
 .end-in{display:flex;flex-direction:column;align-items:center;gap:clamp(1.75rem,4vh,2.75rem);padding:2rem var(--gutter)}
-.end-h{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;font-size:10.6vw;line-height:0.9;color:#fff;
+.end-h{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;font-size:10.6vw;line-height:0.9;color:#eef0f8;
   display:flex;flex-direction:column;align-items:center}
 .end-h,.end-h *{letter-spacing:var(--display-track) !important}
 .end-h span{display:block;white-space:nowrap}
-.end-btn{background:#0e0e52;color:#fff;border-color:rgba(255,255,255,.5)} /* the site button, kept white so it reads on the photo in both themes */
+.end-btn{background:#0e0e52;color:#eef0f8;border-color:rgba(238,240,248,.5)} /* the site button, kept white so it reads on the photo in both themes */
 @media (max-width:639px){.end-card{border-radius:20px;min-height:80vh}.end-h{font-size:13vw}}
 /* Large photos: 20% parallax inside the frame */
 .vs-f{overflow:hidden;border-radius:30px}
@@ -980,20 +1004,20 @@ main .vs-f > img.vs-i,main .vs-i{position:absolute !important;border-radius:0 !i
 .wy-face{position:absolute;inset:0;border-radius:30px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .wy-front img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 /* both faces turn on the same slightly tilted axis, so the card tips as it flips and lands straight */
-.wy-back{transform:rotate3d(.22,1,0,180deg);background:var(--accent-2,#192bc2);color:#fff;display:flex;flex-direction:column;padding:clamp(1.25rem,1.7vw,2rem)}
+.wy-back{transform:rotate3d(.22,1,0,180deg);background:var(--accent-2,#192bc2);color:#eef0f8;display:flex;flex-direction:column;padding:clamp(1.25rem,1.7vw,2rem)}
 .wy-card.is-flipped .wy-in{transform:rotate3d(.22,1,0,180deg)}
-.wy-opt{font-size:15px;font-weight:500;color:rgba(255,255,255,.75)}
+.wy-opt{font-size:15px;font-weight:500;color:rgba(238,240,248,.75)}
 .wy-p{margin:1rem 0 0;font-size:max(16px,1.35vw);font-weight:600;line-height:1.32}
-.wy-for{margin:auto 3.25rem 0 0;font-size:15px;line-height:1.3;font-weight:500;color:rgba(255,255,255,.8)}
-.wy-plus{position:absolute;right:1.1rem;bottom:1.1rem;width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:50%;background:#fff;color:#0e0e52}
+.wy-for{margin:auto 3.25rem 0 0;font-size:15px;line-height:1.3;font-weight:500;color:rgba(238,240,248,.8)}
+.wy-plus{position:absolute;right:1.1rem;bottom:1.1rem;width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:50%;background:#eef0f8;color:#0e0e52}
 .wy-back .wy-plus{transform:rotate(45deg)}
 .wy-hit{position:absolute;inset:0;z-index:2;border:0;padding:0;background:none;border-radius:30px;cursor:pointer}
 .wy-hit:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .wy-t{margin:1.1rem 0 0;font-size:max(1.25rem,1.6vw);font-weight:600;line-height:1.15;color:var(--foreground)}
-.wy-cta{background:var(--accent);color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(1.25rem,1.7vw,2rem)}
+.wy-cta{background:var(--accent);color:#eef0f8;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(1.25rem,1.7vw,2rem)}
 .wy-cta-h{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;font-size:calc(var(--ww) * .2);line-height:.96;letter-spacing:var(--display-track) !important}
-.wy-cta .btn{--cb:46px;max-width:100%;padding-right:1.4rem;background:#fff;color:#0e0e52;border-color:#fff}
-.wy-cta .btn:hover,.wy-cta .btn:focus-visible{color:#fff}
+.wy-cta .btn{--cb:46px;max-width:100%;padding-right:1.4rem;background:#eef0f8;color:#0e0e52;border-color:#eef0f8}
+.wy-cta .btn:hover,.wy-cta .btn:focus-visible{color:#eef0f8}
 @media (hover:hover){.wy-item:hover .wy-in{translate:0 -12px}}
 /* section header: small note in the far right corner */
 .wy-top{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;padding:0 var(--gutter)}
@@ -1004,9 +1028,9 @@ main .vs-f > img.vs-i,main .vs-i{position:absolute !important;border-radius:0 !i
 @media (prefers-reduced-motion:reduce){.wy-pin{overflow-x:auto}.wy-in,.wy-card{transition:none}}
 /* ───────── Offer page ───────── */
 main{overflow-x:clip}
-.ph{margin:0;position:relative;overflow:hidden;border-radius:30px;background:var(--phc);color:#fff}
-.ph-1{--phc:#192bc2}.ph-2{--phc:#2a2a86}.ph-3{--phc:#5b6bff}.ph-4{--phc:#1d1590}
-:root[data-theme="light"] .ph-2{--phc:#8d95c9}
+.ph{margin:0;position:relative;overflow:hidden;border-radius:30px;background:var(--phc);color:#eef0f8}
+.ph-1{--phc:#192bc2}.ph-2{--phc:#192bc2}.ph-3{--phc:#5b6bff}.ph-4{--phc:#192bc2}
+:root[data-theme="light"] .ph-2{--phc:#5b6bff}
 .ph-in{position:absolute;inset:0;display:grid;place-items:center}
 .ph-l{display:flex;align-items:center;gap:.7rem;font-size:15px;font-weight:600;line-height:1.2;opacity:.9;white-space:nowrap}
 .o-huge,.o-title,.o-big,.o-mid,.o-sub{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;color:var(--foreground)}
@@ -1030,7 +1054,7 @@ main{overflow-x:clip}
 main .o-hero .ih .ih-t .ih-in .ih-i{border-radius:0 !important}
 .ih-i--m{display:none}
 .ih-down{position:absolute;right:var(--gutter);bottom:1.5rem;width:54px;height:54px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;color:var(--foreground);transition:background .25s,border-color .25s}
-.ih-down:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.ih-down:hover{background:var(--accent);border-color:var(--accent);color:#eef0f8}
 .ih-down:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @keyframes ihUp{from{transform:translateY(112%)}}
 @media (max-width:767px){.ih-t{--ihs:min(22.5vw,17svh)}.ih-i{width:1.15em}.ih-i--d{display:none}.ih-i--m{display:block}.ih-l--w{flex-direction:column;align-items:center;height:auto;gap:.075em}}
@@ -1038,7 +1062,7 @@ main .o-hero .ih .ih-t .ih-in .ih-i{border-radius:0 !important}
 .o-stage{height:100vh;height:100svh;padding:.75rem}
 main .o-media .hero-slide,main .o-media .hero-slide img{border-radius:0 !important}
 .o-shade{opacity:.7}
-.o-media{position:relative;overflow:hidden;border-radius:30px;background:#16165f;width:100%;height:100%;will-change:transform;z-index:3}
+.o-media{position:relative;overflow:hidden;border-radius:30px;background:#192bc2;width:100%;height:100%;will-change:transform;z-index:3}
 .o-tags{display:flex;justify-content:space-between;gap:1rem;padding:1.25rem var(--gutter) 0}
 .o-tags > div{display:flex}
 .o-tag{margin:0 0 0 -1px;padding:.6rem 1rem;border:1px solid var(--line-strong);font-size:15px;font-weight:600;line-height:1.2;color:var(--foreground)}
@@ -1068,9 +1092,13 @@ main .o-media .hero-slide,main .o-media .hero-slide img{border-radius:0 !importa
 /* What's included: sideways cards */
 .ap-tick{margin:0;padding:clamp(5rem,9vw,9rem) 0 1.5rem;overflow:hidden;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;font-size:clamp(5rem,15vw,24rem);line-height:.95;white-space:nowrap;color:var(--foreground)}
 .ap-tick,.ap-tick *,.ap-n,.ap-v,.ap-t{letter-spacing:var(--display-track) !important}
-.ap-tick-in{display:flex;width:max-content;animation:og 60s linear infinite}
-.ap-tick-s{display:flex}.ap-tick-s > span{padding-right:.28em}
-.ap{position:relative;--dim:rgba(255,255,255,.24)}
+.ap-tick-in{display:flex;width:max-content;animation:apTick 79s linear infinite}
+@keyframes apTick{to{transform:translate3d(-33.33333%,0,0)}}
+.ap-push{display:block;width:max-content;will-change:transform}
+.ap-tick-s{display:flex;align-items:center}
+/* rounded blue shapes between the words */
+.ap-shp{flex:none;width:.6em;height:.6em;margin:0 .2em;overflow:visible;fill:var(--accent);stroke:var(--accent);stroke-width:14;stroke-linejoin:round;stroke-linecap:round}
+.ap{position:relative;margin-top:clamp(5rem,9vw,9rem);--dim:rgba(238,240,248,.24)}
 :root[data-theme="light"] .ap{--dim:rgba(14,14,82,.24)}
 .ap-m{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
 .ap-list{list-style:none;margin:0;padding:0}
@@ -1128,6 +1156,14 @@ main .o-media .hero-slide,main .o-media .hero-slide img{border-radius:0 !importa
   .og-item{height:64vw}
   .o-split{min-height:0}.o-split-f{min-height:0;aspect-ratio:4/5}
 }
+/* What you build: two rounded cards side by side, text directly under the title */
+.bc{list-style:none;margin:clamp(3rem,4vw,4rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.bc-i{display:flex;flex-direction:column;gap:1.25rem;min-height:clamp(24rem,34vw,38rem);padding:clamp(1.5rem,2.2vw,2.5rem);border-radius:30px;background:var(--accent-2);color:#eef0f8}
+.bc-i .o-mid{color:#eef0f8;max-width:9ch}
+.bc-i .of-body{margin:0;max-width:26rem;color:#eef0f8}
+@media (max-width:767px){.bc{grid-template-columns:minmax(0,1fr)}.bc-i{min-height:20rem}}
+/* exactly four photos across the screen */
+@media (min-width:768px){.og-item,.og-t{width:calc((100vw - 3.75rem)/4);height:auto;aspect-ratio:4/5}.og-track{animation-duration:83s}}
 @media (prefers-reduced-motion:reduce){.og-track{animation:none}.o-gal{overflow-x:auto}}
 /* scribble transition (only when going to the home page) */
 html.ps-in::after{visibility:visible;clip-path:none;transition:none;background:var(--accent);z-index:2147483000}
@@ -1140,7 +1176,7 @@ html.pt-in.pt-reveal body{clip-path:polygon(0% -50%,100% -50%,100% 100%,0% 100%)
 /* Diagonal wipe between About and Offer: the browser keeps the old page on screen (dimming) while the
    real new page is uncovered along a slanted edge. Same idea as the hero photo wipe. */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-::view-transition{background:#05052a}
+::view-transition{background:#0e0e52}
 ::view-transition-old(root){animation:wipe-old 1s cubic-bezier(.65,.05,.2,1) both;mix-blend-mode:normal}
 ::view-transition-new(root){animation:wipe-new 1s cubic-bezier(.65,.05,.2,1) both;mix-blend-mode:normal}
 @keyframes wipe-old{from{filter:brightness(1);transform:none}to{filter:brightness(.35);transform:translateY(6%)}}
@@ -1148,48 +1184,48 @@ html.pt-in.pt-reveal body{clip-path:polygon(0% -50%,100% -50%,100% 100%,0% 100%)
 /* ── header: full width, three separate clear-glass pieces (logo far left | links centered | button far right) ── */
 .site-header .nav{--nh:42px;position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;width:auto;height:var(--nh);margin:1rem var(--gutter) 0;padding:0}
 .site-header .nav-right{display:contents}
-.site-header .nav :is(.logo,.nav-links,.nav-cell,.burger){position:relative;isolation:isolate;height:var(--nh);border-radius:50px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.site-header .nav :is(.logo,.nav-links,.nav-cell,.burger){position:relative;isolation:isolate;height:var(--nh);border-radius:50px;color:#eef0f8;text-shadow:0 1px 3px rgba(0,0,0,.2)}
 .site-header .nav :is(.logo,.nav-links,.nav-cell,.burger)::before{content:"";position:absolute;inset:0;z-index:0;padding:1.5px;border-radius:50px;pointer-events:none;
   /* edge light: follows the cursor along the outline (position set by the script at the end of the page) */
-  background:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#f1eaff 0%,#b59bff 28%,#6f6bff 58%,transparent 100%),rgba(255,255,255,.17);
+  background:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#eef0f8 0%,#5b6bff 28%,#5b6bff 58%,transparent 100%),rgba(238,240,248,.17);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .site-header .nav :is(.logo,.nav-links,.nav-cell,.burger)::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none}
-.site-header .nav .logo{justify-self:start;padding:0 1.15rem 0 .5rem;gap:.5rem}
+.site-header .nav .logo{justify-self:start;padding:0 20px;gap:0}
 .site-header .nav .nav-links{left:auto;top:auto;transform:none;align-items:center;gap:1.6rem;margin:0;padding:0 1.6rem}
 .site-header .nav .nav-links li{transform:translateY(1px)}
-.site-header .nav :is(.logo-name,.nav-link){color:#fff;white-space:nowrap;font-size:14px}
-.site-header .nav .mono{width:28px;height:28px;color:#fff;border-color:rgba(255,255,255,.5)}
+.site-header .nav :is(.logo-name,.nav-link){color:#eef0f8;white-space:nowrap;font-size:14px}
+.site-header .nav .mono{width:28px;height:28px;color:#eef0f8;border-color:rgba(238,240,248,.5)}
 .site-header .nav .mono svg{width:13px;height:13px}
 .site-header .nav .nav-cell{justify-self:end;display:flex;align-items:center;padding:0 5px}
 .site-header .nav .nav-cta{--cb:32px;display:inline-flex;box-sizing:border-box;height:var(--cb);min-height:0;padding:0 .9rem 0 calc(var(--cb) + .6rem);font-size:12px;border-color:transparent;background-color:transparent}
 .site-header .nav .nav-cta .btn-ico svg{font-size:12px}
 .site-header .nav .nav-cta{border:0}.site-header .nav .nav-cta::before,.site-header .nav .nav-cta .btn-ico{top:0;bottom:0;left:0}
 .site-header .nav .burger{width:var(--nh);padding:0;align-items:center;justify-content:center}
-.site-header .nav .burger span{background:#fff}
+.site-header .nav .burger span{background:#eef0f8}
 @media (max-width:767px){.site-header .nav{--nh:44px;display:flex;margin:.75rem .75rem 0}.site-header .nav .logo{margin-right:auto}.site-header .nav :is(.logo-name){font-size:15px}.site-header .nav .nav-cta{--cb:34px}}
 @media (min-width:768px){.site-header .nav .nav-links{display:flex}.site-header .nav .burger{display:none}}
 /* ── every button: same glass, size and edge light as the header button ── */
 .gb{--nh:50px}   /* sizes: same as the original site buttons (only the header button is small) */
-.gb,main .gi{position:relative;isolation:isolate;border-radius:50px;color:#fff}
+.gb,main .gi{position:relative;isolation:isolate;border-radius:50px;color:#eef0f8}
 .gb{display:inline-flex;align-items:center;flex:none;width:max-content;max-width:100%;height:var(--nh);padding:0 5px;text-shadow:0 1px 3px rgba(0,0,0,.2)}
 .gb:has(> .btn[hidden]){display:none}
 .btn,.btn-label,.site-header .nav .nav-cta{font-weight:700 !important;text-transform:uppercase}
 :is(.gb,main .gi)::before{content:"";position:absolute;inset:0;z-index:0;padding:1.5px;border-radius:50px;pointer-events:none;
-  background:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#f1eaff 0%,#b59bff 28%,#6f6bff 58%,transparent 100%),rgba(255,255,255,.17);
+  background:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#eef0f8 0%,#5b6bff 28%,#5b6bff 58%,transparent 100%),rgba(238,240,248,.17);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 :is(.gb,main .gi)::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none}
-.gb .btn{--cb:40px;margin:0;box-sizing:border-box;height:var(--cb);min-height:0;max-width:none;padding:0 57px 0 70px;border:0;background:transparent;color:#fff;font-size:max(15px,.875rem);letter-spacing:normal}
+.gb .btn{--cb:40px;margin:0;box-sizing:border-box;height:var(--cb);min-height:0;max-width:none;padding:0 57px 0 70px;border:0;background:transparent;color:#eef0f8;font-size:max(15px,.875rem);letter-spacing:normal}
 .gb .btn::before,.gb .btn .btn-ico{top:0;bottom:0;left:0}
 .gb .btn .btn-ico svg{font-size:15px}
 .wy-cta .gb{--nh:46px}.wy-cta .gb .btn{--cb:36px;padding:0 1.2rem 0 calc(var(--cb) + .7rem)}
 @media (max-width:420px){.gb .btn{padding:0 34px 0 56px}}
-main .gi,main .rv-stage .rv-nav button.gi{border:0;background:transparent;color:#fff;box-shadow:none}
-main .gi:hover,main .rv-stage .rv-nav button.gi:hover{background:var(--accent);color:#fff}
+main .gi,main .rv-stage .rv-nav button.gi{border:0;background:transparent;color:#eef0f8;box-shadow:none}
+main .gi:hover,main .rv-stage .rv-nav button.gi:hover{background:var(--accent);color:#eef0f8}
 main .gi.ih-down,main .gi.bb-down{position:absolute}
 /* on the solid blue card the circle is white, so it still shows */
-.wy-cta .gb .btn::before{background:#fff}
+.wy-cta .gb .btn::before{background:#eef0f8}
 .wy-cta .gb .btn .btn-ico,.wy-cta .gb .btn:is(:hover,:focus-visible){color:#0e0e52;text-shadow:none}
-.wy-cta .gb::before{background:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#fff 0%,#e3d8ff 45%,transparent 100%),rgba(255,255,255,.4)}
+.wy-cta .gb::before{background:radial-gradient(circle 95px at var(--gx,-300px) var(--gy,-300px),#eef0f8 0%,#eef0f8 45%,transparent 100%),rgba(238,240,248,.4)}
 /* ── site width: content stops at 1800px, then the side padding grows. Galleries and carousels still run edge to edge ── */
 @media (min-width:1881px){
   html{font-size:16px}
@@ -1202,13 +1238,14 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
   .wy-pin{--ww:max(15rem,min(451px,43svh))}
   .ih-t{--ihs:min(272px,19.6svh)}
 }
-/* flip cards: "Click Me" tag that follows the cursor, and magnetic plus buttons */
-.wy-tag{position:fixed;left:0;top:0;z-index:60;pointer-events:none;padding:.5rem .9rem;border-radius:999px;background:var(--foreground);color:var(--background);font-size:15px;font-weight:700;white-space:nowrap;opacity:0;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(.6);transition:opacity 220ms ease,transform 220ms ease}
-.wy-tag.is-on{opacity:1;transform:translate3d(var(--tx,0),var(--ty,0),0) scale(1)}
-.wy-plus{transition:translate .6s cubic-bezier(.3,1.9,.5,1)}   /* snap back, with a small overshoot */
-.wy-plus.is-pulled{transition:translate .16s ease-out}
-@media (hover:none){.wy-tag{display:none}}
-@media (prefers-reduced-motion:reduce){.wy-tag,.wy-plus{transition:none}}
+/* flip cards: a very slow 3D tilt toward the cursor, and a plus button that grows and leans in */
+.wy-item{perspective:1300px}
+.wy-card{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.16,.8,.24,1)}
+.wy-hit{transform:translateZ(2px)}   /* stays clickable in front of the tilted card */
+.wy-plus{transition:translate .6s cubic-bezier(.3,1.9,.5,1),scale .6s cubic-bezier(.3,1.6,.5,1)}   /* snap back, with a small overshoot */
+.wy-plus.is-pulled{transition:translate .16s ease-out,scale .6s cubic-bezier(.3,1.6,.5,1)}
+@media (hover:hover){.wy-card:hover .wy-plus{scale:1.28}}
+@media (prefers-reduced-motion:reduce){.wy-card,.wy-plus{transition:none}}
 /* note beside "Start where you are": always exactly three lines on computers */
 @media (min-width:1025px){.wy-d{width:max-content;white-space:nowrap}.wy-d span{display:block}}
 /* last line of the footer: copyright far left, social links far right */
@@ -1216,6 +1253,44 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
 .fx-bar .fx-copy{margin:0;color:var(--muted)}
 .fx-social{display:flex;gap:1.75rem;font-weight:700}
 @media (max-width:639px){.fx-bar{flex-direction:column-reverse;align-items:stretch}.fx-social{justify-content:flex-end}}
+/* section banner used across the site: big heading left, small bold text right, tops lined up */
+.mb{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem}
+.mb .mb-h{margin:0;max-width:none;flex:0 1 auto;font-size:3.5rem;line-height:1.02;text-wrap:balance}
+@media (min-width:640px){.mb .mb-h{font-size:5rem}}
+.wy-d{flex:none;margin:0;width:min(31.4rem,44vw);text-align:left;font-size:16px;font-weight:700;line-height:1.17;color:var(--foreground)}
+.mb .wy-d{margin-top:.1rem}
+@media (min-width:1025px){.wy-d{width:max-content;white-space:nowrap}.wy-d span{display:block}}
+@media (max-width:767px){.mb{flex-direction:column;gap:.9rem}.wy-d{width:min(22rem,100%)}}
+.o-who{display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;align-items:start}
+.o-who .mb-h{margin:0;max-width:none;font-size:3.5rem;line-height:1.02}@media (min-width:640px){.o-who .mb-h{font-size:5rem}}
+.o-who .of-body{margin:1.25rem 0 0;max-width:34rem}
+.o-who-f{margin:0;border-radius:30px;overflow:hidden;height:54.6svh;min-height:20rem}
+.o-who-f img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 40%}
+@media (max-width:767px){.o-who{grid-template-columns:1fr;row-gap:2rem}.o-who-f{height:auto;min-height:0;aspect-ratio:4/3.5}}
+/* phones: the button lives in the menu, under the links */
+.menu-cta{display:none}
+@media (max-width:767px){.site-header .nav .nav-cell{display:none}.menu .menu-cta{display:inline-flex;align-self:flex-start;margin-top:2.25rem}}
+/* burger: both lines end on the same right edge */
+.site-header .nav .burger{align-items:flex-end;gap:6px;padding:0 12px;box-sizing:border-box}
+.site-header .nav .burger.is-open{align-items:center;padding:0}
+/* fixed sizes, so the lines can never grow past the glass circle */
+.site-header .nav .burger span{height:2px}
+.site-header .nav .burger span:nth-child(1){width:13px}
+.site-header .nav .burger span:nth-child(2){width:20px}
+.site-header .nav .burger.is-open span:nth-child(1){width:20px;transform:translateY(4px) rotate(45deg)}
+.site-header .nav .burger.is-open span:nth-child(2){width:20px;transform:translateY(-4px) rotate(-45deg)}
+
+/* ── brand palette: 0E0E52 · 192BC2 · D2FF1E · 5B6BFF · EEF0F8. Lime marks what you can press ── */
+:root{--pop:#d2ff1e}
+::selection{background:var(--pop);color:#0e0e52}
+.btn::before,.wy-cta .gb .btn::before,.fx-cta::before{background:var(--pop)}
+.btn .btn-ico,.gb .btn .btn-ico{color:#0e0e52}
+.btn:is(:hover,:focus-visible),.gb .btn:is(:hover,:focus-visible),.site-header .nav .nav-cta:is(:hover,:focus-visible){color:#0e0e52;text-shadow:none}
+.wy-plus{background:var(--pop);color:#0e0e52}
+main .gi:hover,main .rv-stage .rv-nav button.gi:hover,.ih-down:hover,.bb-down:hover{background:var(--pop);border-color:var(--pop);color:#0e0e52}
+.ap-tick-s svg:nth-of-type(3n+1){fill:var(--pop);stroke:var(--pop)}
+/* burger menu: one text size at every width, lines 30% closer together */
+@media (max-width:767px){.menu .menu-link{font-size:56px;line-height:56px}.menu ul{gap:9.8px}.gb .btn{font-size:15px}}
 </style>
 <script>
 (function () {
@@ -1327,11 +1402,11 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
       <li><a class="menu-link" style="--i:1" href="offer.html">The System</a></li>
       <li><a class="menu-link" style="--i:2" href="clients.html">Clients</a></li>
     </ul>
+    <span class="gb menu-cta"><button class="btn" type="button" data-open="apply"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">Get started</span></button></span>
   </div>
   <nav class="nav" aria-label="Primary">
-    <a href="index.html" class="logo" aria-label="Team Fuel home">
-      <span class="mono" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M13.2 6.2 9 12.6h4l-2.2 5.2"/></svg></span>
-      <span class="logo-name">Team Fuel</span>
+    <a href="index.html" class="logo" aria-label="Trey Herron home">
+      <span class="logo-name">Trey Herron</span>
     </a>
     <div class="nav-right">
     <ul class="nav-links">
@@ -1361,7 +1436,6 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
         <span class="ih-l ih-l--it" aria-hidden="true" style="--d:2"><span class="ih-in"><span class="ih-it">Team Fuel</span><img class="ih-i ih-i--d" src="img/ev-arena.webp" alt="" style="object-position:60% 60%"></span></span>
         <span class="ih-l ih-l--w" aria-hidden="true" style="--d:3"><span class="ih-in"><span>uses</span><img class="ih-i ih-i--m" src="img/ev-arena.webp" alt="" style="object-position:60% 60%"></span><span class="ih-in"><span>every day</span></span></span>
       </h1>
-      <a class="ih-down gi" href="#oGal" aria-label="Scroll down"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg></a>
     </div>
   </section>
 
@@ -1379,7 +1453,6 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
 
   <!-- ═══════════ WHAT'S INCLUDED ═══════════ -->
   <!-- sideways cards: scroll slides them left, the card that reaches the far left opens; click a closed card to jump to it -->
-  <h2 class="ap-tick" aria-label="The Team Fuel Success System"><span class="ap-tick-in" aria-hidden="true"><span class="ap-tick-s"><span>The Team Fuel Success System</span><span>The Team Fuel Success System</span></span><span class="ap-tick-s"><span>The Team Fuel Success System</span><span>The Team Fuel Success System</span></span></span></h2>
   <section class="ap" id="apSec" aria-label="What’s included">
     <span class="ap-m" id="kit"></span><span class="ap-m" id="mentorship"></span><span class="ap-m" id="system"></span><span class="ap-m" id="store"></span><span class="ap-m" id="community"></span><span class="ap-m" id="launch"></span>
     <div class="ap-pin">
@@ -1429,21 +1502,22 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
       </ol>
     </div>
   </section>
+  <h2 class="ap-tick" aria-label="The Team Fuel Success System"><span class="ap-push" aria-hidden="true"><span class="ap-tick-in"><span class="ap-tick-s"><span>The</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:-10deg"><polygon points="50.0,9.0 62.3,33.0 89.0,37.3 70.0,56.5 74.1,83.2 50.0,71.0 25.9,83.2 30.0,56.5 11.0,37.3 37.7,33.0"/></svg><span>Team</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><circle cx="50" cy="50" r="42"/></svg><span>Fuel</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="85.1,64.5 64.5,85.1 35.5,85.1 14.9,64.5 14.9,35.5 35.5,14.9 64.5,14.9 85.1,35.5"/></svg><span>Success</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:12deg"><polygon points="50.0,8.0 86.4,71.0 13.6,71.0"/></svg><span>System</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:10deg"><path d="M50 14V86M14 50H86" style="stroke-width:30"/></svg><span>The</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,12.0 82.9,31.0 82.9,69.0 50.0,88.0 17.1,69.0 17.1,31.0"/></svg><span>Team</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:-12deg"><polygon points="78.3,78.3 21.7,78.3 21.7,21.7 78.3,21.7"/></svg><span>Fuel</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,9.0 58.0,20.1 70.5,14.5 71.9,28.1 85.5,29.5 79.9,42.0 91.0,50.0 79.9,58.0 85.5,70.5 71.9,71.9 70.5,85.5 58.0,79.9 50.0,91.0 42.0,79.9 29.5,85.5 28.1,71.9 14.5,70.5 20.1,58.0 9.0,50.0 20.1,42.0 14.5,29.5 28.1,28.1 29.5,14.5 42.0,20.1"/></svg><span>Success</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:8deg"><polygon points="50.0,12.0 86.1,38.3 72.3,80.7 27.7,80.7 13.9,38.3"/></svg><span>System</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,9.0 62.0,38.0 91.0,50.0 62.0,62.0 50.0,91.0 38.0,62.0 9.0,50.0 38.0,38.0"/></svg></span><span class="ap-tick-s"><span>The</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:-10deg"><polygon points="50.0,9.0 62.3,33.0 89.0,37.3 70.0,56.5 74.1,83.2 50.0,71.0 25.9,83.2 30.0,56.5 11.0,37.3 37.7,33.0"/></svg><span>Team</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><circle cx="50" cy="50" r="42"/></svg><span>Fuel</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="85.1,64.5 64.5,85.1 35.5,85.1 14.9,64.5 14.9,35.5 35.5,14.9 64.5,14.9 85.1,35.5"/></svg><span>Success</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:12deg"><polygon points="50.0,8.0 86.4,71.0 13.6,71.0"/></svg><span>System</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:10deg"><path d="M50 14V86M14 50H86" style="stroke-width:30"/></svg><span>The</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,12.0 82.9,31.0 82.9,69.0 50.0,88.0 17.1,69.0 17.1,31.0"/></svg><span>Team</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:-12deg"><polygon points="78.3,78.3 21.7,78.3 21.7,21.7 78.3,21.7"/></svg><span>Fuel</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,9.0 58.0,20.1 70.5,14.5 71.9,28.1 85.5,29.5 79.9,42.0 91.0,50.0 79.9,58.0 85.5,70.5 71.9,71.9 70.5,85.5 58.0,79.9 50.0,91.0 42.0,79.9 29.5,85.5 28.1,71.9 14.5,70.5 20.1,58.0 9.0,50.0 20.1,42.0 14.5,29.5 28.1,28.1 29.5,14.5 42.0,20.1"/></svg><span>Success</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:8deg"><polygon points="50.0,12.0 86.1,38.3 72.3,80.7 27.7,80.7 13.9,38.3"/></svg><span>System</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,9.0 62.0,38.0 91.0,50.0 62.0,62.0 50.0,91.0 38.0,62.0 9.0,50.0 38.0,38.0"/></svg></span><span class="ap-tick-s"><span>The</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:-10deg"><polygon points="50.0,9.0 62.3,33.0 89.0,37.3 70.0,56.5 74.1,83.2 50.0,71.0 25.9,83.2 30.0,56.5 11.0,37.3 37.7,33.0"/></svg><span>Team</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><circle cx="50" cy="50" r="42"/></svg><span>Fuel</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="85.1,64.5 64.5,85.1 35.5,85.1 14.9,64.5 14.9,35.5 35.5,14.9 64.5,14.9 85.1,35.5"/></svg><span>Success</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:12deg"><polygon points="50.0,8.0 86.4,71.0 13.6,71.0"/></svg><span>System</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:10deg"><path d="M50 14V86M14 50H86" style="stroke-width:30"/></svg><span>The</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,12.0 82.9,31.0 82.9,69.0 50.0,88.0 17.1,69.0 17.1,31.0"/></svg><span>Team</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:-12deg"><polygon points="78.3,78.3 21.7,78.3 21.7,21.7 78.3,21.7"/></svg><span>Fuel</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,9.0 58.0,20.1 70.5,14.5 71.9,28.1 85.5,29.5 79.9,42.0 91.0,50.0 79.9,58.0 85.5,70.5 71.9,71.9 70.5,85.5 58.0,79.9 50.0,91.0 42.0,79.9 29.5,85.5 28.1,71.9 14.5,70.5 20.1,58.0 9.0,50.0 20.1,42.0 14.5,29.5 28.1,28.1 29.5,14.5 42.0,20.1"/></svg><span>Success</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:8deg"><polygon points="50.0,12.0 86.1,38.3 72.3,80.7 27.7,80.7 13.9,38.3"/></svg><span>System</span><svg class="ap-shp" viewBox="0 0 100 100" style="rotate:0deg"><polygon points="50.0,9.0 62.0,38.0 91.0,50.0 62.0,62.0 50.0,91.0 38.0,62.0 9.0,50.0 38.0,38.0"/></svg></span></span></span></h2>
 
 
   <!-- ═══════════ WHAT YOU BUILD ═══════════ -->
   <section class="o-sec" id="build">
-    <h2 class="o-huge" data-split>What you build.</h2>
-    <ul class="o-list">
-        <li class="o-val"><h3 class="o-mid" data-split>Your own business.</h3><p class="of-body reveal">An independently owned club, with no franchise fees or royalties.</p></li>
-        <li class="o-val"><h3 class="o-mid" data-split>Leadership.</h3><p class="of-body reveal">Learn to build a team and develop leaders who help other leaders.</p></li>
+    <div class="mb"><h2 class="sec-h mb-h" data-split>What you build.</h2><p class="wy-d reveal"><span>This is about more than opening a club. It’s what you work </span><span>toward with Team Fuel, from your very first customers to </span><span>leading a team of your own.</span></p></div>
+    <ul class="bc">
+        <li class="bc-i reveal"><h3 class="o-mid">Your own business.</h3><p class="of-body">An independently owned club, with no franchise fees or royalties.</p></li>
+        <li class="bc-i reveal"><h3 class="o-mid">Leadership.</h3><p class="of-body">Learn to build a team and develop leaders who help other leaders.</p></li>
     </ul>
   </section>
 
   <!-- ═══════════ WAYS TO START (same section as the home page) ═══════════ -->
   <section id="ways" class="wy">
     <div class="wy-pin">
-      <div class="wy-top"><h2 class="sec-h sec-h--grow wy-h" data-split>Start where you are.</h2><p class="wy-d reveal"><span>Everyone starts from a different place. Keep your job, work </span><span>from home, open your first location or build it together. Pick </span><span>the card that sounds most like you and see how it works.</span></p></div>
+      <div class="wy-top"><h2 class="sec-h sec-h--grow wy-h" data-split>5 ways you can start.</h2><p class="wy-d reveal"><span>Everyone starts from a different place. Keep your job, work </span><span>from home, open your first location or build it together. Pick </span><span>the card that sounds most like you and see how it works.</span></p></div>
       <ul class="wy-track" id="wyTrack">
         <li class="wy-item">
           <div class="wy-card">
@@ -1501,12 +1575,11 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
         </li>
       </ul>
     </div>
-    <span class="wy-tag" id="wyTag" aria-hidden="true">Click Me</span>
   </section>
 
   <!-- ═══════════ FIRST 30 DAYS ═══════════ -->
   <section class="o-sec">
-    <h2 class="o-huge" data-split>Your first 30 days.</h2>
+    <div class="mb"><h2 class="sec-h mb-h" data-split>Your first 30 days.</h2><p class="wy-d reveal"><span>You won’t have to guess what comes next. Your launch plan is </span><span>built with you, one-on-one, so every week has a clear goal, </span><span>from getting set up to your first review.</span></p></div>
     <ol class="o-list">
         <li class="o-row o-day"><p class="o-when">Days 1 to 7</p><h3 class="o-big" data-split>Get set up.</h3></li>
         <li class="o-row o-day"><p class="o-when">Days 8 to 14</p><h3 class="o-big" data-split>Build your routine.</h3></li>
@@ -1516,10 +1589,10 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
   </section>
 
   <!-- ═══════════ WHO IT'S FOR ═══════════ -->
-  <section class="o-split">
-    <div class="o-split-c"><h2 class="o-huge" data-split>Who it's for.</h2>
+  <section class="o-sec o-who">
+    <div class="o-who-c"><h2 class="sec-h mb-h" data-split>Who it's for.</h2>
       <p class="of-body reveal">Ambitious, coachable people who are ready to take action and who enjoy helping others. If you want more control over your time and a business of your own, this was built for you.</p></div>
-    <figure class="ph ph-2 o-split-f"><div class="ph-in"><span class="ph-l"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg><span>Photo placeholder</span></span></div></figure>
+    <figure class="o-who-f"><img src="img/ev-signing.webp" alt="Trey Herron with club owners" loading="lazy" decoding="async"></figure>
   </section>
 
   <!-- ═══════════════════════ CONTACT / FOOTER ═══════════════════════ -->
@@ -1559,61 +1632,10 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
 <!-- ═══════════════════════ APPLICATION ═══════════════════════ -->
 <div class="apply" id="apply" aria-hidden="true" inert>
   <div class="apply-back" data-close></div>
-  <div class="apply-panel" role="dialog" aria-modal="true" aria-labelledby="applyTitle" data-lenis-prevent>
-    <div class="apply-top">
-      <div>
-        <p class="eyebrow" id="applyStep">Step 1 of 3</p>
-        <h2 class="sec-h apply-h" id="applyTitle">Where are you starting from?</h2>
-      </div>
-      <button class="apply-x" type="button" aria-label="Close" data-close>×</button>
-    </div>
-    <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <form id="applyForm" novalidate>
-      <div class="step" data-step="0">
-        <fieldset><legend class="label">I’m currently</legend><div class="opts">
-          <label class="opt"><input type="radio" name="situation" value="Working a full-time job"><span>Working a full-time job</span></label>
-          <label class="opt"><input type="radio" name="situation" value="Self-employed or side-hustling"><span>Self-employed or side-hustling</span></label>
-          <label class="opt"><input type="radio" name="situation" value="Raising kids or caregiving"><span>Raising kids or caregiving</span></label>
-          <label class="opt"><input type="radio" name="situation" value="Retired or semi-retired"><span>Retired or semi-retired</span></label>
-          <label class="opt"><input type="radio" name="situation" value="Something else"><span>Something else</span></label>
-        </div></fieldset>
-        <fieldset><legend class="label">What matters most to you</legend><div class="opts">
-          <label class="opt"><input type="radio" name="goal" value="Extra income on the side"><span>Extra income on the side</span></label>
-          <label class="opt"><input type="radio" name="goal" value="Replacing my job over time"><span>Replacing my job over time</span></label>
-          <label class="opt"><input type="radio" name="goal" value="Time flexibility"><span>Time flexibility</span></label>
-          <label class="opt"><input type="radio" name="goal" value="Purpose and community"><span>Purpose and community</span></label>
-        </div></fieldset>
-      </div>
-      <div class="step" data-step="1" hidden>
-        <fieldset><legend class="label">Hours you could set aside each week</legend><div class="opts">
-          <label class="opt"><input type="radio" name="hours" value="Under 3 hours"><span>Under 3</span></label>
-          <label class="opt"><input type="radio" name="hours" value="3 to 5 hours"><span>3 to 5</span></label>
-          <label class="opt"><input type="radio" name="hours" value="6 to 10 hours"><span>6 to 10</span></label>
-          <label class="opt"><input type="radio" name="hours" value="10+ hours"><span>10+</span></label>
-        </div></fieldset>
-        <fieldset><legend class="label">When would you like to start</legend><div class="opts">
-          <label class="opt"><input type="radio" name="timing" value="Within 30 days"><span>Within 30 days</span></label>
-          <label class="opt"><input type="radio" name="timing" value="In 1 to 3 months"><span>In 1 to 3 months</span></label>
-          <label class="opt"><input type="radio" name="timing" value="Just exploring"><span>Just exploring</span></label>
-        </div></fieldset>
-      </div>
-      <div class="step" data-step="2" hidden>
-        <label class="fld"><span class="label">Full name</span><input name="name" type="text" placeholder="Alex Rivera" autocomplete="name"></label>
-        <label class="fld"><span class="label">Email</span><input name="email" type="email" placeholder="you@email.com" autocomplete="email"></label>
-        <label class="fld"><span class="label">Phone (optional)</span><input name="phone" type="tel" placeholder="(555) 555-5555" autocomplete="tel"></label>
-        <label class="fld"><span class="label">Anything Trey and Mamie should know? (optional)</span><textarea name="note" rows="2" placeholder="What would make this worth it for you?"></textarea></label>
-      </div>
-      <p class="err" id="applyErr" role="alert" hidden></p>
-      <div class="apply-actions">
-        <span class="gb"><button class="btn btn--ghost" id="applyBack" type="button" hidden><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">Back</span></button></span>
-        <span class="gb"><button class="btn" id="applyNext" type="submit"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">Continue</span></button></span>
-      </div>
-      <p class="fine fine--sm">Free, no obligation.</p>
-    </form>
-    <div class="apply-ok" id="applyOk" hidden>
-      <p class="quote-text" id="applyMsg">Thanks. Trey and Mamie’s team will review your answers and reach out to book your free strategy call.</p>
-      <span class="gb"><button class="btn" type="button" data-close><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">Done</span></button></span>
-    </div>
+  <div class="apply-box" role="dialog" aria-modal="true" aria-label="Book a strategy session with Trey">
+    <button class="apply-x" type="button" aria-label="Close" data-close>×</button>
+    <div class="apply-panel" id="applyPanel" data-lenis-prevent></div>
+    <div class="apply-wait" id="applyWait" role="status">Loading the form…</div>
   </div>
 </div>
 
@@ -1708,7 +1730,9 @@ main .gi.ih-down,main .gi.bb-down{position:absolute}
     const img = l.querySelector(".fx-img"); let tx = 0, ty = 0, x = 0, y = 0, raf = 0, on = false;
     const loop = () => {
       x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-      img.style.setProperty("--mx", x.toFixed(1) + "px"); img.style.setProperty("--my", y.toFixed(1) + "px");
+      /* keep the photo inside the width of the word, so the first and last letters never cut it off */
+      const W = word.getBoundingClientRect(), L = l.getBoundingClientRect(), mid = L.left + L.width / 2, half = img.offsetWidth / 2, X = Math.max(W.left + half - mid, Math.min(W.right - half - mid, x));
+      img.style.setProperty("--mx", X.toFixed(1) + "px"); img.style.setProperty("--my", y.toFixed(1) + "px");
       img.style.setProperty("--mr", (x * 0.04).toFixed(2) + "deg");
       if (on || Math.abs(x) + Math.abs(y) > 0.5) raf = requestAnimationFrame(loop); else { raf = 0; }
     };
@@ -2106,7 +2130,7 @@ function applyTheme(t) {
   root.dataset.theme = t;
   themeBtn.setAttribute("aria-pressed", String(t === "light"));
   themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
-  themeMeta?.setAttribute("content", t === "dark" ? "#0e0e52" : "#ffffff");
+  themeMeta?.setAttribute("content", t === "dark" ? "#0e0e52" : "#eef0f8");
   try { localStorage.setItem("tf-theme-v2", t); } catch {}
 }
 applyTheme(root.dataset.theme === "light" ? "light" : "dark");
@@ -2223,47 +2247,42 @@ syncCursor();
 addEventListener("pagehide", () => { teardownCursor?.(); teardownCursor = null; });
 addEventListener("pageshow", (e) => { if (e.persisted) syncCursor(); });
 
-/* ─────────────── Application (3 steps) ─────────────── */
-const ap = $("#apply"), apForm = $("#applyForm");
-const STEPS = [["Step 1 of 3", "Where are you starting from?"], ["Step 2 of 3", "How much time can you give it?"], ["Step 3 of 3", "Where can we reach you?"]];
-let apStep = 0, apOpen = false, apLast = null;
-function showStep(n) {
-  apStep = n;
-  $$(".step", ap).forEach((e, i) => (e.hidden = i !== n));
-  $$(".prog i", ap).forEach((e, i) => e.classList.toggle("on", i <= n));
-  $("#applyStep").textContent = STEPS[n][0];
-  $("#applyTitle").textContent = STEPS[n][1];
-  $("#applyBack").hidden = n === 0;
-  $("#applyNext .btn-label").textContent = n === 2 ? "Submit application" : "Continue";
-  $("#applyErr").hidden = true;
-  $(".apply-panel", ap).scrollTop = 0;
+/* ─────────────── Get Started form (GoHighLevel, "Book a Call") ─────────────── */
+const ap = $("#apply");
+const FORM_ID = "1cdjcogmoM4ro7bHxKAS", FORM_URL = "https://api.leadconnectorhq.com/widget/form/" + FORM_ID;
+let apOpen = false, apLast = null, apFrame = null;
+/* the form only loads once someone reaches for a button, so it never slows the page down */
+function loadForm() {
+  if (apFrame) return;
+  const f = apFrame = document.createElement("iframe");
+  const set = { id: "inline-" + FORM_ID, title: "Book a Call", class: "apply-frame", "data-layout": "{'id':'INLINE'}", "data-trigger-type": "alwaysShow", "data-trigger-value": "", "data-activation-type": "alwaysActivated", "data-activation-value": "", "data-deactivation-type": "neverDeactivate", "data-deactivation-value": "", "data-form-name": "Book a Call", "data-height": "1075", "data-layout-iframe-id": "inline-" + FORM_ID, "data-form-id": FORM_ID, "data-cookie-consent": "true", "data-cookie-consent-provider": "auto" };
+  for (const k in set) f.setAttribute(k, set[k]);
+  let blocked = false;
+  const fail = () => {
+    blocked = true; ap.classList.remove("is-ready");
+    $("#applyWait").innerHTML = `<p>The form can’t load inside this page.</p><span class="gb"><a class="btn" href="${FORM_URL}" target="_blank" rel="noopener"><span class="btn-ico" aria-hidden="true">${$(".nav-cta .btn-ico").innerHTML}</span><span class="btn-label">Open the form</span></a></span>`;
+  };
+  document.addEventListener("securitypolicyviolation", (e) => { if (/frame|child/.test(e.effectiveDirective)) fail(); });
+  f.addEventListener("load", () => setTimeout(() => { if (!blocked) ap.classList.add("is-ready"); }, 60));
+  f.src = FORM_URL;
+  $("#applyPanel").append(f);
+  const s = document.createElement("script"); s.src = "https://link.msgsndr.com/js/form_embed.js"; document.body.append(s);
 }
-function picked(names) { return names.every((n) => $(`input[name="${n}"]:checked`, ap)); }
-function validate() {
-  let msg = "";
-  if (apStep === 0 && !picked(["situation", "goal"])) msg = "Pick one answer for each question to continue.";
-  else if (apStep === 1 && !picked(["hours", "timing"])) msg = "Pick one answer for each question to continue.";
-  else if (apStep === 2) {
-    if (!apForm.name.value.trim()) msg = "Please add your name.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(apForm.email.value.trim())) msg = "Please add a valid email address.";
-  }
-  const e = $("#applyErr"); e.textContent = msg; e.hidden = !msg; return !msg;
-}
-function resetApply() { apForm.reset(); apForm.hidden = false; $("#applyOk").hidden = true; $(".prog", ap).hidden = false; showStep(0); }
+["pointerover", "touchstart", "focusin"].forEach((t) => document.addEventListener(t, (e) => { if (!apFrame && e.target.closest?.('[data-open="apply"]')) loadForm(); }, { passive: true }));
 function openApply() {
   if (apOpen) return;
   if (menuOpen) setMenu(false);
+  loadForm();
   apOpen = true; apLast = document.activeElement;
   ap.classList.add("is-open"); ap.inert = false; ap.setAttribute("aria-hidden", "false");
   lenis?.stop();
-  setTimeout(() => $(".step:not([hidden]) input", ap)?.focus({ preventScroll: true }), 150);
+  setTimeout(() => $(".apply-x", ap).focus({ preventScroll: true }), 150);
 }
 function closeApply() {
   if (!apOpen) return;
   apOpen = false;
   ap.classList.remove("is-open"); ap.inert = true; ap.setAttribute("aria-hidden", "true");
   if (!scrollLocked && !menuOpen) lenis?.start();
-  setTimeout(resetApply, 420);
   apLast?.focus?.({ preventScroll: true });
 }
 document.addEventListener("click", (e) => {
@@ -2271,21 +2290,6 @@ document.addEventListener("click", (e) => {
   if (apOpen && e.target.closest("[data-close]")) closeApply();
 });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && apOpen) closeApply(); });
-$("#applyBack").addEventListener("click", () => { if (apStep > 0) showStep(apStep - 1); });
-apForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (!validate()) return;
-  if (apStep < 2) { showStep(apStep + 1); return; }
-  const v = Object.fromEntries(new FormData(apForm));
-  const first = (v.name || "").trim().split(/\s+/)[0] || "there";
-  let msg = `Thanks, ${first}. Trey and Mamie's team will review your answers and reach out to book your free strategy call.`;
-  if (v.hours === "Under 3 hours") msg = `Thanks, ${first}. Since time is tight right now, we'll start with a quick call to see whether the timing works for you.`;
-  else if (v.timing === "Within 30 days") msg = `Thanks, ${first}. You're ready to move soon, so the team will reach out to book your strategy call.`;
-  $("#applyMsg").textContent = msg;
-  $("#applyStep").textContent = "All set";
-  $("#applyTitle").textContent = "Thanks for applying";
-  $(".prog", ap).hidden = true; apForm.hidden = true; $("#applyOk").hidden = false;
-});
 
 /* ─────────────── Footer year ─────────────── */
 $("#year").textContent = new Date().getFullYear();
@@ -2427,7 +2431,7 @@ $("#year").textContent = new Date().getFullYear();
 /* header pieces and every button: the outline lights up where the cursor comes close */
 (() => {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const bits = [...document.querySelectorAll(".site-header .logo,.site-header .nav-links,.site-header .nav-cell,.site-header .burger,.gb,.gi")];
+  const bits = [...document.querySelectorAll(".site-header .logo,.site-header .nav-links,.site-header .nav-cell,.site-header .burger,.gb,.gi,.apply-box")];
   let raf = 0, x = 0, y = 0; const REACH = 110;
   const paint = () => {
     raf = 0;
@@ -2443,26 +2447,48 @@ $("#year").textContent = new Date().getFullYear();
 })();
 </script>
 <script>
-/* flip cards: the tag follows the cursor over a card; the plus leans toward the cursor when it is close, then snaps back */
+/* flip cards: slow 3D tilt toward the cursor; the plus leans toward it when it is close, then snaps back */
 (() => {
-  const tag = document.getElementById("wyTag"); if (!tag || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, REACH = 130, PULL = 0.32, MAX = 15;
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const REACH = 130, PULL = 0.32, MAX = 15, TILT = 11;
   document.querySelectorAll("#wyTrack .wy-hit").forEach((hit) => {
-    const card = hit.parentElement, plus = [...card.querySelectorAll(".wy-plus")];
-    const free = () => plus.forEach((p) => { p.classList.remove("is-pulled"); p.style.translate = ""; p._x = p._y = 0; });
+    const card = hit.parentElement, item = card.parentElement, plus = [...card.querySelectorAll(".wy-plus")];
+    const free = () => plus.forEach((p) => { p.classList.remove("is-pulled"); p.style.translate = ""; });
     hit.addEventListener("pointermove", (e) => {
-      const flipped = card.classList.contains("is-flipped");
-      tag.style.setProperty("--tx", e.clientX + 18 + "px"); tag.style.setProperty("--ty", e.clientY + 18 + "px"); tag.classList.toggle("is-on", !flipped);
-      if (RM) return;
-      const p = plus[flipped ? 1 : 0]; if (!p) return;
-      const c = card.getBoundingClientRect(), s = getComputedStyle(p), cx = c.right - parseFloat(s.right) - p.offsetWidth / 2, cy = c.bottom - parseFloat(s.bottom) - p.offsetHeight / 2;
+      const c = item.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+      const fx = Math.min(1, Math.max(0, (e.clientX - c.left) / w)) - .5, fy = Math.min(1, Math.max(0, (e.clientY - c.top) / h)) - .5;
+      card.style.setProperty("--ry", (fx * 2 * TILT).toFixed(2) + "deg"); card.style.setProperty("--rx", (-fy * 2 * TILT * .8).toFixed(2) + "deg");
+      const p = plus[card.classList.contains("is-flipped") ? 1 : 0]; if (!p) return;
+      const s = getComputedStyle(p), cx = c.left + w - parseFloat(s.right) - p.offsetWidth / 2, cy = c.top + h - parseFloat(s.bottom) - p.offsetHeight / 2;
       const dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy);
       if (d > REACH) { free(); return; }
       const k = Math.min(1, MAX / Math.max(1, d * PULL)) * PULL; p.classList.add("is-pulled"); p.style.translate = (dx * k).toFixed(1) + "px " + (dy * k).toFixed(1) + "px";
     });
-    hit.addEventListener("pointerleave", () => { tag.classList.remove("is-on"); free(); });
-    hit.addEventListener("click", () => { tag.classList.remove("is-on"); free(); });
+    hit.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); free(); });
   });
+})();
+</script>
+<script>
+/* large marquee: scrolling up or down also pushes it left by 20% of the distance scrolled, with a long ease */
+(() => {
+  const box = document.querySelector(".ap-push"), one = box && box.querySelector(".ap-tick-s");
+  if (!one || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const PUSH = .2, EASE = .7;             /* share of the scroll distance; seconds of smoothing (higher = softer) */
+  let y = scrollY, goal = 0, mid = 0, cur = 0, last = 0, raf = 0, seen = false;
+  const tick = t => {
+    const dt = Math.min(.05, Math.max(0, t - last) / 1000), k = 1 - Math.exp(-dt / (EASE / 2)); last = t;
+    mid += (goal - mid) * k; cur += (mid - cur) * k;
+    const w = one.offsetWidth;            /* one full set: stepping back by it is invisible */
+    if (cur > w) { cur -= w; mid -= w; goal -= w; }
+    box.style.transform = `translate3d(${(-cur).toFixed(2)}px,0,0)`;
+    raf = goal - cur > .05 ? requestAnimationFrame(tick) : 0;
+  };
+  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }, { rootMargin: "30% 0px" }).observe(box.parentNode);
+  addEventListener("scroll", () => {
+    const d = Math.abs(scrollY - y); y = scrollY; if (!seen) return;
+    goal += Math.min(d, 400) * PUSH;
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }, { passive: true });
 })();
 </script>
 </body>
