@@ -805,31 +805,6 @@ main{position:relative;width:100%;overflow-x:clip}
 .hero-portrait .liquid > img{object-fit:contain;object-position:center bottom}
 @media (min-width:1024px){ .hero-portrait{width:46vw} }
 @media (max-width:639px){ .hero-portrait{height:60vh;width:86vw} }
-/* ── Hero: rounded photo card, diagonal-wipe carousel ── */
-.hero--photo{min-height:auto;overflow:visible;padding:0.75rem}
-.hero-card{position:relative;isolation:isolate;overflow:hidden;height:calc(100svh - 1.5rem);min-height:34rem;border-radius:2rem;background:#0e0e52;color:#eef0f8}
-@media (max-width:639px){.hero-card{border-radius:1.25rem;height:calc(100svh - 1.5rem)}}
-.hero-slides{position:absolute;inset:0;z-index:0}
-.hero-slide{position:absolute;inset:0;margin:0;overflow:hidden;z-index:0;visibility:hidden}
-.hero-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1)}
-.hero-slide.is-active,.hero-slide.is-prev{visibility:visible}
-.hero-slide.is-prev{z-index:1}
-.hero-slide.is-active{z-index:2}
-.hero-slide.is-entering{animation:hero-wipe 1300ms cubic-bezier(.77,0,.18,1) both}
-.hero-slide.is-active img,.hero-slide.is-prev img{animation:hero-zoom 4200ms cubic-bezier(.22,1,.36,1) both}
-@keyframes hero-wipe{
-  from{clip-path:polygon(calc(var(--hh) * -1) 0,0 0,calc(var(--hh) * -1) 100%,calc(var(--hh) * -1) 100%)}
-  to{clip-path:polygon(calc(var(--hh) * -1) 0,calc(100% + var(--hh)) 0,100% 100%,calc(var(--hh) * -1) 100%)}}
-@keyframes hero-zoom{from{transform:scale(1.1)}to{transform:scale(1)}}
-.hero-shade{position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,rgba(14,14,82,.45) 0%,rgba(14,14,82,0) 30%,rgba(14,14,82,0) 55%,rgba(14,14,82,.55) 100%)}
-.hero--photo .hero-roles{position:absolute;z-index:4;left:var(--gutter);top:6.5rem;color:#eef0f8;font-size:2rem;line-height:0.95}
-@media (min-width:640px){.hero--photo .hero-roles{font-size:3.25rem;top:7.5rem}}
-.hero--photo .hero-name{position:absolute;z-index:4;left:0;right:0;bottom:0;transform:none;color:#eef0f8;
-  flex-direction:column;flex-wrap:nowrap;align-items:flex-end;text-align:right;row-gap:0.14em;line-height:0.92;
-  padding:0 var(--gutter) 1.75rem;font-size:7.4vw}
-.hero-name .ch{white-space:pre}
-@media (max-width:639px){.hero--photo .hero-name{padding-bottom:1.25rem}}
 /* nav sits on the photo while the hero is under it */
 :root.on-hero .site-header:not(:has(.burger.is-open)) .nav-link,
 :root.on-hero .site-header:not(:has(.burger.is-open)) .logo,
@@ -943,9 +918,6 @@ body,body *{letter-spacing:-0.05em !important}
 main img:not(.owner-img),main figure.liquid,main .mentor-fig{border-radius:30px !important}
 main figure.liquid,main .mentor-fig{overflow:hidden}
 .hero-portrait figure,.hero-portrait img{border-radius:0 !important;overflow:visible}
-.hero--photo .hero-card{border-radius:30px}
-.hero--photo .hero-slide,.hero--photo .hero-slide img{border-radius:0 !important}
-@media (prefers-reduced-motion:reduce){.hero-slide.is-entering,.hero-slide.is-prev img,.hero-slide.is-active img{animation:none}}
 body{font-weight:700}
 /* Header nav: same type style as the section card titles (.p-title) */
 .nav-link,.logo-name{font-family:var(--font-sans);font-weight:600;letter-spacing:-0.01em;text-transform:none;line-height:1.15;color:var(--foreground);font-size:1.275rem}
@@ -1019,9 +991,8 @@ html:has(.apply.is-open) :is(main,main *){animation-play-state:paused !important
   .quote-text .w{opacity:1}
 }
 /* Hero intro: "Own your time" headline with a slanted photo window that grows into the hero card on scroll */
-.bb{position:relative;height:260vh;box-sizing:border-box;padding:0.75rem;background:var(--background)}
-.bb-stick{position:sticky;top:0.75rem;height:calc(100vh - 1.5rem);overflow:hidden;border-radius:30px;background:#0e0e52;color:#eef0f8;
-  display:flex;align-items:center;justify-content:center}
+.bb{position:relative;height:260vh;height:260svh;box-sizing:border-box;padding:0.75rem;background:var(--background)}
+.bb-stick{position:sticky;top:0.75rem;height:calc(100vh - 1.5rem);height:calc(100svh - 1.5rem);color:#eef0f8}
 .bb-h{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;margin:0;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;font-size:10.6vw;line-height:0.9;
   display:flex;flex-direction:column;align-items:center;text-align:center;color:#eef0f8}
 .bb-h,.bb-h *{letter-spacing:var(--display-track) !important}
@@ -1031,15 +1002,10 @@ html.bb-intro .bb-line{transform:translate3d(-110vw,0,0)}
 html.bb-intro .bb-line--2{transform:translate3d(110vw,0,0)}
 .bb-line--2{display:flex;align-items:center;justify-content:center;gap:0.12em}
 .bb-slot{display:inline-block;width:1.25em;height:0.86em;flex:none}
-.bb-win{position:absolute;left:0;top:0;overflow:hidden;z-index:2;contain:paint}
-.bb-stage,.hero-slide,.hero-slide img{-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.bb-stage{position:absolute;left:50%;top:50%;padding:0 !important;min-height:0 !important;transform-origin:50% 50%}
-.bb-stage .hero-card{position:absolute;inset:0;height:auto;min-height:0;border-radius:0}
-.bb-stage .hero-roles,.bb-stage .hero-name,.bb-stage .hero-shade{opacity:var(--hp,1)}
 .bb-foot{position:absolute;left:var(--gutter);bottom:1.75rem;margin:0;font-size:max(15px,1rem);color:rgba(238,240,248,.85);z-index:1}
 .bb-down{position:absolute;right:var(--gutter);bottom:1.5rem;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:1px solid rgba(238,240,248,.4);border-radius:999px;color:#eef0f8;z-index:1}
 .bb-down:hover{background:#eef0f8;color:#0e0e52}
-@media (max-width:639px){.bb-stick{border-radius:20px}.bb-h{font-size:12vw}}
+@media (max-width:639px){.bb-h{font-size:12vw}}
 @media (prefers-reduced-motion:reduce){.bb{height:100vh}}
 /* Final CTA: copy + button left, photo right */
 .cta-grid{display:grid;gap:2rem;align-items:stretch}
@@ -1329,6 +1295,10 @@ main .gi:hover,main .rv-stage .rv-nav button.gi:hover,.ih-down:hover,.bb-down:ho
 /* lime highlights in the intro (deep blue if the section has already turned light) */
 #heroRoles [data-hl-role],#miniT .hl{color:var(--pop);transition:color 1s ease}
 html.is-white #miniT .hl{color:#192bc2}
+/* hero photo: one canvas that never changes size. The script draws the photo and its slanted frame into it */
+.hx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+.bb-stick .hero-roles{position:absolute;z-index:4;left:var(--gutter);bottom:1.75rem;margin:0;color:#eef0f8;font-size:min(5.355vw,103px);line-height:.95;opacity:0;pointer-events:none}
+@media (max-width:639px){.bb-stick .hero-roles{left:1.1rem;bottom:1.25rem;font-size:9.87vw}}
 </style>
 <script>
 (function () {
@@ -1474,36 +1444,14 @@ html.is-white #miniT .hl{color:#192bc2}
         <span class="bb-line bb-line--2"><em>Own</em><span class="bb-slot" id="bbSlot"></span>Your Club.</span>
       </p>
       <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("bb-intro");</script>
-      <div class="bb-win" id="bbWin">
-        <div class="bb-stage hero--photo" id="bbStage">
-    <div class="hero-card" id="heroCard">
-      <div class="hero-slides" id="heroSlides" aria-roledescription="carousel" aria-label="Trey and Mamie Herron on stage">
-        <figure class="hero-slide is-active"><img src="img/ev-carpet.webp" alt="Trey and Mamie Herron walking the red carpet" style="object-position:50% 35%" fetchpriority="high" decoding="sync"></figure>
-        <figure class="hero-slide"><img src="img/st-duo.webp" alt="Trey and Mamie Herron speaking on stage" style="object-position:40% 25%" loading="eager" decoding="sync"></figure>
-        <figure class="hero-slide"><img src="img/ev-arena.webp" alt="Mamie and Trey Herron waving to an arena crowd" style="object-position:58% 50%" loading="eager" decoding="sync"></figure>
-        <figure class="hero-slide"><img src="img/ev-walkout.webp" alt="Mamie and Trey Herron walking out together" style="object-position:50% 30%" loading="eager" decoding="sync"></figure>
-        <figure class="hero-slide"><img src="img/st-trey.webp" alt="Trey Herron speaking on stage" style="object-position:45% 25%" loading="eager" decoding="sync"></figure>
-        <figure class="hero-slide"><img src="img/ev-stairs.webp" alt="Mamie and Trey Herron walking up to the stage" style="object-position:50% 45%" loading="eager" decoding="sync"></figure>
-        <figure class="hero-slide"><img src="img/ev-point.webp" alt="Trey Herron pointing to the crowd on stage" style="object-position:50% 30%" loading="eager" decoding="sync"></figure>
-        <figure class="hero-slide"><img src="img/ev-signing.webp" alt="Trey Herron signing for club owners" style="object-position:50% 35%" loading="eager" decoding="sync"></figure>
-        <figure class="hero-slide"><img src="img/ev-signing2.webp" alt="Trey Herron leaning down to sign notebooks on stage" style="object-position:22% 30%" loading="eager" decoding="sync"></figure>
-      </div>
-      <div class="hero-shade" aria-hidden="true"></div>
-
+      <canvas class="hx-canvas" id="hxCanvas" role="img" aria-label="Trey and Mamie Herron on stage and with club owners"></canvas>
       <h2 class="hero-roles" id="heroRoles">
         <span class="line-mask"><span class="line-inner" style="transition-delay:0ms">Entrepreneur</span></span>
         <span class="line-mask"><span class="line-inner" style="transition-delay:80ms" data-hl-role>Mentor</span></span>
         <span class="line-mask"><span class="line-inner" style="transition-delay:160ms">Leader</span></span>
         <span class="line-mask"><span class="line-inner" style="transition-delay:240ms">Club Builder</span></span>
       </h2>
-
-      <h1 class="hero-name" id="heroName" aria-label="Own Your Time. Own Your Club.">
-        <span class="nl">Own Your Time.</span>
-        <span class="nl">Own Your Club.</span>
-      </h1>
-    </div>
-        </div>
-      </div>
+      <h1 class="sr-only">Own Your Time. Own Your Club.</h1>
       <a class="bb-down gi" href="#builders" aria-label="Scroll down"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </section>
@@ -2114,56 +2062,119 @@ html.is-white #miniT .hl{color:#192bc2}
 })();
 </script>
 <script>
-/* Hero intro: the slanted photo window in the headline grows into the full hero card as you scroll */
+/* Hero: the slanted photo in the headline grows to fill the screen as you scroll.
+   Everything is drawn into one canvas of a fixed size, so the browser never has to resize or re-layer the photo. */
 (() => {
   const sec = document.getElementById("top"), stick = document.getElementById("bbStick"), slot = document.getElementById("bbSlot"),
-        win = document.getElementById("bbWin"), stage = document.getElementById("bbStage");
-  if (!sec || !slot || !win || !stage) return;
-  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SKEW = 12, ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  let S = null;
+        canvas = document.getElementById("hxCanvas"), roles = document.getElementById("heroRoles"), down = stick && stick.querySelector(".bb-down");
+  const ctx = canvas && canvas.getContext("2d"); if (!sec || !slot || !ctx) return;
+  /* photo, then the point to keep in view (0 to 1 across, 0 to 1 down) */
+  const PHOTOS = [
+    ["img/ev-carpet.webp", 0.5, 0.35],
+    ["img/st-duo.webp", 0.4, 0.25],
+    ["img/ev-arena.webp", 0.58, 0.5],
+    ["img/ev-walkout.webp", 0.5, 0.3],
+    ["img/st-trey.webp", 0.45, 0.25],
+    ["img/ev-stairs.webp", 0.5, 0.45],
+    ["img/ev-point.webp", 0.5, 0.3],
+    ["img/ev-signing.webp", 0.5, 0.35],
+    ["img/ev-signing2.webp", 0.22, 0.3]];
+  const SLANT = 12, HOLD = 3000, WIPE = 1300, ZOOM = 4200, MAX_PIXELS = 2560;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const inOut = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out = (t) => 1 - Math.pow(1 - t, 4);
+
+  /* ── photos: each one is fully decoded before it is ever drawn ── */
+  const cache = new Map();
+  const load = (i) => {
+    if (!cache.has(i)) cache.set(i, (async () => {
+      const im = new Image(); im.src = PHOTOS[i][0]; await im.decode();
+      let src = im; try { src = await createImageBitmap(im); } catch (e) {}
+      return { src, w: im.naturalWidth, h: im.naturalHeight, x: PHOTOS[i][1], y: PHOTOS[i][2], t: 0 };
+    })().catch(() => { cache.delete(i); return null; }));
+    return cache.get(i);
+  };
+  let cur = null, prev = null, index = 0, wipeAt = -1e9;
+
+  /* ── measurements (only on load, resize and during the opening slide-in) ── */
+  let M = null, scale = 1;
   const measure = () => {
     const c = stick.getBoundingClientRect(), r = slot.getBoundingClientRect();
-    S = { x: r.left - c.left, y: r.top - c.top, w: r.width, h: r.height, W: c.width, H: c.height };
-    stage.style.width = S.W + "px"; stage.style.height = S.H + "px";
-    const card = document.getElementById("heroCard"); card && card.style.setProperty("--hh", S.H + "px");
+    M = { x: r.left - c.left, y: r.top - c.top, w: r.width, h: r.height, W: c.width, H: c.height, span: sec.offsetHeight - c.height - 24 };
+    scale = Math.min(devicePixelRatio || 1, MAX_PIXELS / Math.max(c.width, c.height));
+    const pw = Math.round(c.width * scale), ph = Math.round(c.height * scale);
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
   };
-  const draw = () => {
-    if (!S) measure();
-    const top = -sec.getBoundingClientRect().top, span = sec.offsetHeight - innerHeight;
-    const raw = RM || span <= 0 ? 1 : Math.min(1, Math.max(0, top / span));
-    const p = ease(Math.min(1, Math.max(0, (raw - 0.05) / 0.75)));
-    const l = (a, b) => a + (b - a) * p, k = SKEW * (1 - p);
-    const w = l(S.w, S.W), h = l(S.h, S.H);
-    win.style.left = l(S.x, 0) + "px"; win.style.top = l(S.y, 0) + "px";
-    win.style.width = w + "px"; win.style.height = h + "px";
-    win.style.borderRadius = (6 + 24 * p) + "px";
-    win.style.transform = "skewX(" + (-k) + "deg)";
-    /* scale the full hero stage down so the photo fits (covers) the slanted window, growing back to 1 */
-    const cover = Math.max((w + h * Math.tan(k * Math.PI / 180)) / S.W, h / S.H);
-    stage.style.transform = "translate(-50%,-50%) skewX(" + k + "deg) scale(" + Math.min(1, cover * (1.04 - 0.04 * p)) + ")";
-    stage.style.setProperty("--hp", Math.min(1, Math.max(0, (p - 0.7) / 0.3)).toFixed(3));
-    const fade = (1 - Math.min(1, p * 3)).toFixed(3);
-    stick.querySelectorAll(".bb-foot,.bb-down").forEach((el) => { el.style.opacity = fade; });
+
+  /* ── one frame ── */
+  const photo = (p, bx, by, bw, bh, now) => {
+    const z = 1 + .1 * (1 - (RM ? 1 : out(clamp((now - p.t) / ZOOM)))), k = Math.max(bw / p.w, bh / p.h) * z, w = p.w * k, h = p.h * k;
+    ctx.drawImage(p.src, bx + (bw - w) * p.x, by + (bh - h) * p.y, w, h);
   };
-  let raf = 0; const q = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
-  addEventListener("scroll", q, { passive: true });
-  addEventListener("resize", () => { S = null; q(); });
-  document.fonts && document.fonts.ready.then(() => { S = null; q(); });
-  addEventListener("load", () => { S = null; q(); });
-  draw();
-  /* decode every hero photo up front so no slide shows before its image is ready (prevents blank flashes) */
-  document.querySelectorAll(".hero-slide img").forEach((im) => { if (im.decode) im.decode().catch(() => {}); });
-  /* intro: top line slides in from the left, bottom line from the right (2s); the photo window rides along */
-  const root = document.documentElement;
+  let lastFade = -1, lastText = -1;
+  const draw = (now) => {
+    if (!M) measure();
+    const raw = RM || M.span <= 0 ? 1 : clamp(-sec.getBoundingClientRect().top / M.span);
+    const p = inOut(clamp((raw - .05) / .75)), mix = (a, b) => a + (b - a) * p;
+    const w = mix(M.w, M.W), h = mix(M.h, M.H), x = mix(M.x, 0), y = mix(M.y, 0), tan = Math.tan(SLANT * (1 - p) * Math.PI / 180);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (cur) {
+      ctx.save();
+      /* the frame: a rounded box, slanted around its own center */
+      ctx.setTransform(scale, 0, -tan * scale, scale, (x + w / 2) * scale, (y + h / 2) * scale);
+      ctx.beginPath(); const rad = 6 + 24 * p; ctx.roundRect ? ctx.roundRect(-w / 2, -h / 2, w, h, rad) : ctx.rect(-w / 2, -h / 2, w, h);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clip();
+      const bw = w + h * tan, bx = x + w / 2 - bw / 2, q = RM ? 1 : inOut(clamp((now - wipeAt) / WIPE));
+      if (prev && q < 1) {
+        photo(prev, bx, y, bw, h, now);
+        const e = (bw + h) * q; ctx.save(); ctx.beginPath();
+        ctx.moveTo(bx - h, y); ctx.lineTo(bx + e, y); ctx.lineTo(bx + e - h, y + h); ctx.lineTo(bx - h, y + h); ctx.closePath(); ctx.clip();
+        photo(cur, bx, y, bw, h, now); ctx.restore();
+      } else photo(cur, bx, y, bw, h, now);
+      const s = clamp((p - .7) / .3);
+      if (s > 0) {                               /* soft shade behind the header and the words */
+        const g = ctx.createLinearGradient(0, y, 0, y + h);
+        g.addColorStop(0, `rgba(14,14,82,${.45 * s})`); g.addColorStop(.3, "rgba(14,14,82,0)"); g.addColorStop(.45, "rgba(14,14,82,0)"); g.addColorStop(1, `rgba(14,14,82,${.6 * s})`);
+        ctx.fillStyle = g; ctx.fillRect(bx, y, bw, h);
+      }
+      ctx.restore();
+    }
+    const text = +clamp((p - .7) / .3).toFixed(3), fade = +(1 - clamp(p * 3)).toFixed(3);
+    if (text !== lastText) roles.style.opacity = lastText = text;
+    if (down && fade !== lastFade) { down.style.opacity = lastFade = fade; down.style.pointerEvents = fade < .2 ? "none" : ""; }
+  };
+
+  /* ── a single loop: runs only while something is moving and the hero is on screen ── */
+  let raf = 0, dirty = true, seen = true, intro = 0;
+  const busy = (now) => dirty || now < intro || (cur && now - cur.t < ZOOM) || now - wipeAt < WIPE;
+  const tick = (now) => {
+    raf = 0; if (!seen) return;
+    if (now < intro) M = null;                    /* the headline is still sliding in: follow it */
+    dirty = false; draw(now); if (!RM && busy(now)) wake();
+  };
+  const wake = () => { if (!raf && seen) raf = requestAnimationFrame(tick); };
+  const redraw = () => { dirty = true; wake(); }, remeasure = () => { M = null; redraw(); };
+  addEventListener("scroll", redraw, { passive: true });
+  addEventListener("resize", remeasure); addEventListener("load", remeasure); addEventListener("pageshow", remeasure);
+  document.fonts && document.fonts.ready.then(remeasure);
+  new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; if (seen) redraw(); }, { rootMargin: "20% 0px" }).observe(sec);
+
+  /* ── slideshow: a new photo every 3 seconds with a diagonal wipe ── */
+  const next = async () => {
+    const i = (index + 1) % PHOTOS.length, img = await load(i);
+    if (img && seen && !document.hidden) {
+      const old = index; prev = cur; cur = img; index = i; cur.t = wipeAt = performance.now(); redraw();
+      load((i + 1) % PHOTOS.length);
+      setTimeout(() => { if (index !== old) { const c = cache.get(old); cache.delete(old); prev = null; c && c.then((o) => o && o.src.close && o.src.close()); } }, WIPE + 100);
+    }
+    setTimeout(next, HOLD);
+  };
+  load(0).then((img) => { if (img) { cur = img; cur.t = performance.now(); redraw(); } if (!RM) { load(1); setTimeout(next, HOLD); } });
+
+  /* ── opening: the top line slides in from the left, the bottom line from the right, and the photo rides along ── */
   const play = () => {
     if (!root.classList.contains("bb-intro")) return;
-    requestAnimationFrame(() => {
-      root.classList.remove("bb-intro");
-      const t0 = performance.now();
-      const follow = () => { S = null; draw(); if (performance.now() - t0 < 2200) requestAnimationFrame(follow); else { S = null; draw(); } };
-      requestAnimationFrame(follow);
-    });
+    requestAnimationFrame(() => { root.classList.remove("bb-intro"); intro = performance.now() + 2300; redraw(); setTimeout(remeasure, 2350); });
   };
   if (root.classList.contains("is-loading")) {
     const mo = new MutationObserver(() => { if (!root.classList.contains("is-loading")) { mo.disconnect(); setTimeout(play, 150); } });
@@ -2384,25 +2395,9 @@ if (RM || !pre || root.classList.contains("pre-seen")) {
 }
 
 /* ─────────────── Hero entrance (REVEAL_DELAY = 2500ms) ─────────────── */
-const nameLines = $$(".hero-name .nl");
-nameLines.forEach((line) => {
-  const text = line.textContent.trim();
-  line.textContent = "";
-  line.setAttribute("aria-hidden", "true");
-  [...text].forEach((c, i) => {
-    const s = document.createElement("span");
-    s.className = "ch";
-    s.style.setProperty("--i", i);
-    s.textContent = c;
-    line.append(s);
-  });
-});
-
 const SKIP = root.classList.contains("pre-seen") ? 2200 : 0;
 const at = (ms, fn) => RM ? fn() : setTimeout(fn, Math.max(0, ms - SKIP - (performance.now() - T0)));
 const REVEAL_DELAY = 2500;
-at(REVEAL_DELAY,       () => nameLines[0]?.classList.add("is-in"));
-at(REVEAL_DELAY + 240, () => nameLines[1]?.classList.add("is-in"));
 at(2700,               () => $("#heroRoles").classList.add("is-in"));
 at(2900,               () => $("#heroDesc")?.classList.add("is-in"));
 /* scroll cue removed */
@@ -2419,43 +2414,12 @@ at(2900,               () => $("#heroDesc")?.classList.add("is-in"));
   }
 }
 
-/* ─────────────── Hero carousel: 45° wipe, every 3s ─────────────── */
+/* light header text while it sits over the hero */
 {
-  const card = $("#heroCard"), slides = $$(".hero-slide"), name = $("#heroName");
-  if (card) {
-  const setH = () => card && card.style.setProperty("--hh", card.offsetHeight + "px");
-  setH(); addEventListener("resize", setH);
-  let cur = 0, busy = false;
-  const swap = () => {
-    const prev = slides[cur]; cur = (cur + 1) % slides.length; const next = slides[cur];
-    slides.forEach((s) => s !== prev && s.classList.remove("is-prev", "is-active", "is-entering"));
-    prev.classList.remove("is-active"); prev.classList.add("is-prev");
-    void next.offsetWidth; next.classList.add("is-active", "is-entering");
-  };
-  /* the next photo is fully decoded before the swap, so there is never an empty frame */
-  const go = () => {
-    if (document.hidden || busy || slides.length < 2) return;
-    const nimg = slides[(cur + 1) % slides.length].querySelector("img"); if (!nimg) return;
-    busy = true; nimg.decode().then(swap, () => {}).then(() => { busy = false; });
-  };
-  if (!RM) setInterval(go, 3000);
-  /* fit the headline to the card width */
-  const fit = () => {
-    if (!name) return;
-    const mobile = innerWidth < 640, lines = $$(".nl", name);
-    name.style.fontSize = "100px";
-    const pad = parseFloat(getComputedStyle(name).paddingLeft) * 2;
-    const avail = name.clientWidth - pad;
-    const w = mobile ? Math.max(...lines.map((l) => l.scrollWidth)) : lines.reduce((a, l) => a + l.scrollWidth, 0) + 22 * (lines.length - 1);
-    name.style.fontSize = Math.floor(100 * avail / w * 1.005) + "px";
-  };
-  fit(); addEventListener("resize", fit); document.fonts?.ready.then(fit);
-  /* white nav while it sits over the photo */
-  const onHero = () => root.classList.toggle("on-hero", card.getBoundingClientRect().bottom > 72);
-  onHero(); addEventListener("scroll", onHero, { passive: true });
-  }
+  const stick = $("#bbStick");
+  const onHero = () => root.classList.toggle("on-hero", stick.getBoundingClientRect().bottom > 72);
+  if (stick) { onHero(); addEventListener("scroll", onHero, { passive: true }); }
 }
-
 
 /* ─────────────── Line splitting for section headings ─────────────── */
 const splitEls = $$("[data-split]");
