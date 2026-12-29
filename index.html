@@ -1466,6 +1466,21 @@ html.is-white #miniT .hl{color:#192bc2}
     </dl>
   </section>
 
+  <!-- ═══════════════════════ WHO BUILDS CLUBS (stacked word list) ═══════════════════════ -->
+  <section id="builders" class="wl" aria-label="Who builds a Nutrition Club">
+    <ul class="wl-list" id="wlList">
+      <li class="wl-row"><span class="wl-word">Entrepreneurs</span><img class="wl-img" src="img/own-nicky.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 12%"></li>
+      <li class="wl-row"><img class="wl-img" src="img/seated.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="wl-word">Parents</span></li>
+      <li class="wl-row"><span class="wl-word">Couples</span><img class="wl-img" src="img/own-wendy-heath.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 25%"></li>
+      <li class="wl-row"><img class="wl-img" src="img/own-katie-adam.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 25%"><span class="wl-word">Side-Hustlers</span></li>
+      <li class="wl-row"><span class="wl-word">Coaches</span><img class="wl-img" src="img/ev-signing.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></li>
+      <li class="wl-row"><img class="wl-img" src="img/st-duo.webp" alt="" loading="lazy" decoding="async" style="object-position:35% 20%"><span class="wl-word">Leaders</span></li>
+    </ul>
+    <p class="wl-copy">Busy people from every walk of life are building Nutrition Clubs of their own. The right mentor makes all the difference. So, why Team Fuel?</p>
+    <div class="wl-cta"><span class="gb"><button class="btn" type="button" data-open="apply"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">See if you qualify</span></button></span></div>
+    <span class="wl-tag" id="wlTag" aria-hidden="true">Own Your Club</span>
+  </section>
+
   <!-- ═══════════════════════ MINI ABOUT ═══════════════════════ -->
   <section id="who" class="mini" aria-labelledby="miniT">
     <div class="mini-pin">
@@ -1481,21 +1496,6 @@ html.is-white #miniT .hl{color:#192bc2}
       <figure class="mini-f" style="--l:16%;--w:26;--y:322;--r:4/3"><img src="img/ev-signing.webp" alt="Trey Herron signing notebooks for club owners" loading="lazy" decoding="async" style="object-position:72% 40%"></figure>
       <figure class="mini-f" style="--r2:20%;--w:20;--y:364;--r:4/5"><img src="img/ev-carpet.webp" alt="Trey and Mamie Herron walking the red carpet" loading="lazy" decoding="async" style="object-position:50% 35%"></figure>
     </div>
-  </section>
-
-  <!-- ═══════════════════════ WHO BUILDS CLUBS (stacked word list) ═══════════════════════ -->
-  <section id="builders" class="wl" aria-label="Who builds a Nutrition Club">
-    <ul class="wl-list" id="wlList">
-      <li class="wl-row"><span class="wl-word">Entrepreneurs</span><img class="wl-img" src="img/own-nicky.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 12%"></li>
-      <li class="wl-row"><img class="wl-img" src="img/seated.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="wl-word">Parents</span></li>
-      <li class="wl-row"><span class="wl-word">Couples</span><img class="wl-img" src="img/own-wendy-heath.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 25%"></li>
-      <li class="wl-row"><img class="wl-img" src="img/own-katie-adam.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 25%"><span class="wl-word">Side-Hustlers</span></li>
-      <li class="wl-row"><span class="wl-word">Coaches</span><img class="wl-img" src="img/ev-signing.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></li>
-      <li class="wl-row"><img class="wl-img" src="img/st-duo.webp" alt="" loading="lazy" decoding="async" style="object-position:35% 20%"><span class="wl-word">Leaders</span></li>
-    </ul>
-    <p class="wl-copy">Busy people from every walk of life are building Nutrition Clubs of their own. The right mentor makes all the difference. So, why Team Fuel?</p>
-    <div class="wl-cta"><span class="gb"><button class="btn" type="button" data-open="apply"><span class="btn-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">See if you qualify</span></button></span></div>
-    <span class="wl-tag" id="wlTag" aria-hidden="true">Own Your Club</span>
   </section>
 
   <!-- ═══════════════════════ MARQUEE ═══════════════════════ -->
@@ -2863,7 +2863,7 @@ $("#year").textContent = new Date().getFullYear();
 <script>
 /* page color: one-second fade between navy and white, depending on the section on screen */
 (() => {
-  const a = document.getElementById("builders"), z = document.getElementById("days"), root = document.documentElement; if (!a || !z) return;
+  const a = document.getElementById("mainMarquee"), z = document.getElementById("days"), root = document.documentElement; if (!a || !z) return;
   let t = 0, first = true;
   const check = () => {
     const m = innerHeight * 0.55, on = a.getBoundingClientRect().top < m && z.getBoundingClientRect().top > m;
