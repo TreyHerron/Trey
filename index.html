@@ -1299,6 +1299,36 @@ html.is-white #miniT .hl{color:#192bc2}
 .hx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
 .bb-stick .hero-roles{position:absolute;z-index:4;left:var(--gutter);bottom:1.75rem;margin:0;color:#eef0f8;font-size:min(5.355vw,103px);line-height:.95;opacity:0;pointer-events:none}
 @media (max-width:639px){.bb-stick .hero-roles{left:1.1rem;bottom:1.25rem;font-size:9.87vw}}
+
+/* ── phones only: tighter vertical spacing on every page ── */
+@media (max-width:767px){
+  :root{--section:2.25rem}
+  .section{padding-top:2.25rem;padding-bottom:2.25rem}
+  .contact{padding-top:2.25rem}
+  .end-card{min-height:62svh}
+  /* home */
+  .wl{padding-top:2.25rem;padding-bottom:0}
+  .wl-copy{margin-top:1.75rem}
+  .mini{height:320svh;margin:-10svh 0}
+  .mini-pin{pointer-events:none}
+  .mini-f{top:calc(var(--y) * .68svh)}
+  .marquee{padding-block:1.25rem}
+  .wy-pin{padding:4.75rem 0 1rem;min-height:0;top:0}
+  /* about */
+  .ab-intro{padding-top:2.25rem;padding-bottom:2.25rem}
+  .ab-intro .ab-meta{margin-bottom:1.5rem}
+  .stats .stat{padding-top:1.5rem;padding-bottom:1.5rem}
+  .story-grid{gap:1.75rem}
+  /* the system */
+  .o-sec,.o-sec--list,.o-intro{padding-top:3.25rem}
+  .ap{margin-top:2.75rem}
+  .bc{margin-top:1.75rem}
+  .bc-i{min-height:0}
+  /* clients */
+  .cs{padding-bottom:2.5rem}
+  .cs .cs-big{margin:1.5rem 0 1.75rem}
+  .cr{padding-top:2.25rem;padding-bottom:1.5rem}
+}
 </style>
 <script>
 (function () {
@@ -2866,7 +2896,7 @@ $("#year").textContent = new Date().getFullYear();
   const a = document.getElementById("mainMarquee"), z = document.getElementById("days"), root = document.documentElement; if (!a || !z) return;
   let t = 0, first = true;
   const check = () => {
-    const m = innerHeight * 0.55, on = a.getBoundingClientRect().top < m && z.getBoundingClientRect().top > m;
+    const m = innerHeight * 0.55, on = a.getBoundingClientRect().top < innerHeight * 0.35 && z.getBoundingClientRect().top > m;
     if (on === root.classList.contains("is-white")) { first = false; return; }
     if (!first) { root.classList.add("is-fading"); clearTimeout(t); t = setTimeout(() => root.classList.remove("is-fading"), 1050); }
     first = false; root.classList.toggle("is-white", on);

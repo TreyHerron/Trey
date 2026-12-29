@@ -1308,6 +1308,36 @@ main .gi:hover,main .rv-stage .rv-nav button.gi:hover,.ih-down:hover,.bb-down:ho
 .ap-tick-s svg:nth-of-type(3n+1){fill:var(--pop);stroke:var(--pop)}
 /* burger menu: one text size at every width, lines 30% closer together */
 @media (max-width:767px){.menu .menu-link{font-size:56px;line-height:56px}.menu ul{gap:9.8px}.gb .btn{font-size:15px}}
+
+/* ── phones only: tighter vertical spacing on every page ── */
+@media (max-width:767px){
+  :root{--section:2.25rem}
+  .section{padding-top:2.25rem;padding-bottom:2.25rem}
+  .contact{padding-top:2.25rem}
+  .end-card{min-height:62svh}
+  /* home */
+  .wl{padding-top:2.25rem;padding-bottom:0}
+  .wl-copy{margin-top:1.75rem}
+  .mini{height:320svh;margin:-10svh 0}
+  .mini-pin{pointer-events:none}
+  .mini-f{top:calc(var(--y) * .68svh)}
+  .marquee{padding-block:1.25rem}
+  .wy-pin{padding:4.75rem 0 1rem;min-height:0;top:0}
+  /* about */
+  .ab-intro{padding-top:2.25rem;padding-bottom:2.25rem}
+  .ab-intro .ab-meta{margin-bottom:1.5rem}
+  .stats .stat{padding-top:1.5rem;padding-bottom:1.5rem}
+  .story-grid{gap:1.75rem}
+  /* the system */
+  .o-sec,.o-sec--list,.o-intro{padding-top:3.25rem}
+  .ap{margin-top:2.75rem}
+  .bc{margin-top:1.75rem}
+  .bc-i{min-height:0}
+  /* clients */
+  .cs{padding-bottom:2.5rem}
+  .cs .cs-big{margin:1.5rem 0 1.75rem}
+  .cr{padding-top:2.25rem;padding-bottom:1.5rem}
+}
 </style>
 <script>
 (function () {
