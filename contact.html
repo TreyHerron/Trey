@@ -1364,11 +1364,11 @@ main .ct-hero .ct-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%
 .ct-hero.is-on .ct-l>span{transform:none}
 .ct-h em{font-style:normal;color:var(--pop)}
 .ct-br{display:none}
-.ct-form{padding:var(--section) var(--gutter) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,676px);gap:clamp(2rem,6vw,7rem);align-items:start;scroll-margin-top:0}
+.ct-form{padding:var(--section) var(--gutter) 0;display:grid;grid-template-columns:repeat(2,minmax(0,560px));justify-content:center;gap:clamp(2.5rem,6vw,7rem);align-items:start;scroll-margin-top:0}
 .ct-copy{position:sticky;top:7rem}
 .ct-form-h{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;font-size:clamp(3rem,5.4vw,6.5rem);line-height:1;text-wrap:balance}
-.ct-body{margin:1.5rem 0 0;max-width:34rem;font-size:1.125rem;line-height:1.5;color:var(--muted)}
-.ct-steps{list-style:none;margin:2.5rem 0 0;padding:0;max-width:34rem;border-top:1px solid var(--line)}
+.ct-body{margin:1.5rem 0 0;font-size:1.125rem;line-height:1.5;color:var(--muted)}
+.ct-steps{list-style:none;margin:2.5rem 0 0;padding:0;border-top:1px solid var(--line)}
 .ct-steps li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
 .ct-when{color:var(--pop);font-size:1rem;line-height:1.6}
 .ct-steps b{display:block;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;font-size:1.5rem;line-height:1.1}
@@ -1384,10 +1384,10 @@ main .ct-hero .ct-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%
 /* this page scrolls a light form under the header, so its glass is a little deeper here */
 :root:not(.on-hero) .site-header .nav :is(.logo,.nav-links,.nav-cell,.burger)::after{background:rgba(14,14,82,.62);transition:background .3s}
 @media (max-width:1023px){
-  .ct-form{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+  .ct-form{grid-template-columns:minmax(0,600px);gap:2.5rem}
   .ct-copy{position:static}
   .ct-form-h{font-size:clamp(3rem,11vw,6rem)}
-  .ct-box{max-width:676px;margin-inline:auto}
+  .ct-box{margin-inline:auto}
 }
 @media (max-width:639px){
   .ct-h{font-size:min(13.2vw,13svh)}
@@ -1553,13 +1553,8 @@ main .ct-hero .ct-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%
   <!-- ═══════════ FORM: what happens next on the left, Trey's GoHighLevel form on the right ═══════════ -->
   <section class="ct-form" id="ctForm" aria-labelledby="ctFormH">
     <div class="ct-copy">
-      <h2 class="ct-form-h" id="ctFormH">Contact us today. We’ll help you start your club.</h2>
+      <h2 class="ct-form-h" id="ctFormH">We’ll help you start your club.</h2>
       <p class="ct-body">Fill out the form and pick a time that works for you. You’ll meet with Trey one-on-one to talk about your goals and the way to start that fits your life.</p>
-      <ol class="ct-steps">
-        <li><span class="ct-when">Today</span><div><b>Book your session</b><p>Tell us a little about yourself, then choose a date and time.</p></div></li>
-        <li><span class="ct-when">On the call</span><div><b>Meet with Trey</b><p>Ask your questions and find the way to start that fits you best.</p></div></li>
-        <li><span class="ct-when">After the call</span><div><b>Build your launch plan</b><p>If it’s a good fit, we’ll map out your first 30 days together.</p></div></li>
-      </ol>
     </div>
     <div class="ct-box" id="ctBox">
       <div class="ct-panel" id="ctPanel"></div>
